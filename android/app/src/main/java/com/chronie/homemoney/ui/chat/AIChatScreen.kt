@@ -39,7 +39,7 @@ import top.yukonga.miuix.kmp.basic.Scaffold
 import com.chronie.homemoney.ui.glass.SmallTopAppBar
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
+import com.chronie.homemoney.ui.glass.TextButton
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import kotlinx.coroutines.delay
 

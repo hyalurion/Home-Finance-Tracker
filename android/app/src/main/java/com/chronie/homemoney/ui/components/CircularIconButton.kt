@@ -4,12 +4,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import top.yukonga.miuix.kmp.basic.IconButton
+import com.chronie.homemoney.ui.glass.IconButton
+import com.chronie.homemoney.ui.glass.hftGlassControl
+import com.chronie.homemoney.ui.theme.LocalHftGlassBackdrop
 import top.yukonga.miuix.kmp.basic.Surface
+import top.yukonga.miuix.kmp.material.GlassShape
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /**
@@ -33,10 +38,15 @@ fun CircularIconButton(
     size: Dp = 40.dp,
     content: @Composable () -> Unit
 ) {
+    val shape = remember(size) { GlassShape(size / 2) }
     Surface(
         shape = CircleShape,
-        color = MiuixTheme.colorScheme.surfaceVariant,
-        modifier = modifier
+        color = Color.Transparent,
+        modifier = modifier.hftGlassControl(
+            backdrop = LocalHftGlassBackdrop.current,
+            shape = shape,
+            fallbackColor = MiuixTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+        )
     ) {
         IconButton(
             onClick = onClick,

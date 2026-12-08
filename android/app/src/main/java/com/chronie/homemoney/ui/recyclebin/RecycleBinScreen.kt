@@ -55,7 +55,7 @@ import top.yukonga.miuix.kmp.basic.Checkbox
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
+import com.chronie.homemoney.ui.glass.TextButton
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import com.chronie.homemoney.ui.glass.WindowDialog
 import java.time.Instant

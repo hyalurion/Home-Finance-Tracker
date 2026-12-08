@@ -103,21 +103,26 @@ Native Android client providing a complete mobile household finance management e
 | KSP | Kotlin Symbol Processing | 2.3.11 |
 | UI | Jetpack Compose BOM | 2026.12.00 |
 | DI | Hilt | 2.61 |
+| Metadata | kotlin-metadata-jvm (KSP classpath) | 2.5.0 |
+
+> Command-line builds require JDK 25 (the project targets Java 25). `kotlin-metadata-jvm` is
+> pinned on the KSP classpath to the Kotlin version so Hilt can read Kotlin 2.5 class metadata
+> (google/dagger#5415).
 
 ### Data & Network
 | Category | Tech | Version |
 |----------|------|---------|
-| Database | Room + SQLCipher | 2.8.4 / 4.17.0 |
-| Networking | Retrofit + OkHttp | 3.0.0 / 5.4.0 |
+| Database | Room + SQLCipher | 2.8.5 / 4.21.0 |
+| Networking | Retrofit + OkHttp | 3.0.0 / 5.5.1 |
 | Async | Kotlin Coroutines + Flow | 1.11.0 |
-| Local Storage | DataStore | 1.2.1 |
+| Local Storage | DataStore | 1.3.0 |
 
 ### UI & Interaction
 | Category | Tech | Version |
 |----------|------|---------|
 | Material | MDC Android | 1.14.0 |
-| Navigation | Navigation Compose | 2.9.8 |
-| Pagination | Paging 3 + Compose | 3.5.0 |
+| Navigation | Navigation 3 | 1.2.2 |
+| Pagination | Paging 3 + Compose | 3.5.3 |
 | Image | Coil Compose | 3.7.0 |
 | Framework | Miuix (HyperOS) | 0.9.5-rc05 |
 | Liquid glass | miuix-glass / miuix-material / miuix-blur | 0.9.5-rc05 |
@@ -125,17 +130,17 @@ Native Android client providing a complete mobile household finance management e
 ### Utility Libraries
 | Category | Tech | Version |
 |----------|------|---------|
-| Excel | fastExcel + aalto-xml + XZ | 0.20.2 / 1.4.0 / 1.12 |
+| Excel | fastExcel + aalto-xml + XZ | 0.20.3 / 1.4.0 / 1.12 |
 | Serialization | Gson | — |
-| Background | WorkManager + Hilt | 2.11.2 |
-| Protobuf | protobuf-javalite | 4.35.1 |
-| gRPC | gRPC-Java (okhttp + protobuf-lite) | 1.82.1 |
+| Background | WorkManager + Hilt Work | 2.12.0 / 1.4.0 |
+| Protobuf | protobuf-javalite | 4.36.2 |
+| gRPC | gRPC-Java (okhttp + protobuf-lite) | 1.86.0 |
 
 ### Native Compilation
 | Category | Tech |
 |----------|------|
 | Build | CMake 4.1.2 + Ninja |
-| NDK | 28.2.13676358 |
+| NDK | 30.0.15729638 |
 | Standard | C++23 (`-std=c++23 -fexceptions`) |
 | ABI | arm64-v8a |
 

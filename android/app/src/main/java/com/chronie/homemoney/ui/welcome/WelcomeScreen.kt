@@ -17,11 +17,11 @@ import com.chronie.homemoney.R
 import com.chronie.homemoney.ui.components.CircularIconButton
 import com.chronie.homemoney.ui.components.ExpressiveLoadingIndicator
 import kotlin.time.Duration.Companion.milliseconds
-import top.yukonga.miuix.kmp.basic.Button
+import com.chronie.homemoney.ui.glass.Button
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
+import com.chronie.homemoney.ui.glass.TextButton
 import com.chronie.homemoney.ui.glass.TextField
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import com.chronie.homemoney.ui.glass.WindowDialog

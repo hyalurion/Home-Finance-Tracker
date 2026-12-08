@@ -10,11 +10,15 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.chronie.homemoney.ui.glass.hftGlassControl
+import com.chronie.homemoney.ui.theme.LocalHftGlassBackdrop
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
+import top.yukonga.miuix.kmp.material.GlassShape
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /**
@@ -32,8 +36,14 @@ fun OutlinedButton(
     contentColor: Color = MiuixTheme.colorScheme.primary,
     content: @Composable RowScope.() -> Unit
 ) {
+    val shape = remember { GlassShape(16.dp) }
     Row(
         modifier = modifier
+            .hftGlassControl(
+                backdrop = LocalHftGlassBackdrop.current,
+                shape = shape,
+                fallbackColor = MiuixTheme.colorScheme.surface.copy(alpha = 0.55f),
+            )
             .clickable(onClick = onClick, enabled = enabled)
             .border(BorderStroke(1.dp, contentColor), shape = RoundedCornerShape(16.dp))
             .defaultMinSize(minWidth = ButtonDefaults.MinWidth, minHeight = ButtonDefaults.MinHeight)
