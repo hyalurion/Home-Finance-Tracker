@@ -22,7 +22,7 @@ import com.chronie.homemoney.R
 import com.chronie.homemoney.ui.components.ExpressiveLinearProgressIndicator
 import com.chronie.homemoney.ui.expense.ExpenseTypeLocalizer
 import java.text.NumberFormat
-import top.yukonga.miuix.kmp.basic.Card
+import com.chronie.homemoney.ui.glass.Card
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme

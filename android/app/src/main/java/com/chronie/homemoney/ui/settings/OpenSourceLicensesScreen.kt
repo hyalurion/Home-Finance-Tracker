@@ -31,12 +31,12 @@ import com.chronie.homemoney.ui.components.CircularIconButton
 import com.chronie.homemoney.ui.components.OutlinedButton
 import com.chronie.homemoney.ui.scroll.RegisterScrollToTop
 import org.json.JSONArray
-import top.yukonga.miuix.kmp.basic.Card
+import com.chronie.homemoney.ui.glass.Card
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TopAppBar
+import com.chronie.homemoney.ui.glass.TopAppBar
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 data class LicenseItem(

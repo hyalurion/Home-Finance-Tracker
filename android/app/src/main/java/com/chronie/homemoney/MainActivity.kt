@@ -19,6 +19,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -30,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -54,12 +56,12 @@ import com.chronie.homemoney.ui.settings.SettingsScreen
 import com.chronie.homemoney.ui.sync.IncomingSyncRequestDialog
 import com.chronie.homemoney.ui.sync.LanSyncScreen
 import com.chronie.homemoney.ui.test.DatabaseTestScreen
+import com.chronie.homemoney.ui.theme.HftGlassHost
 import com.chronie.homemoney.ui.theme.HomeMoneyTheme
 import com.chronie.homemoney.ui.welcome.WelcomeScreen
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.Surface
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.basic.Scaffold
 import java.util.Locale
 import javax.inject.Inject
 import kotlin.math.abs
@@ -305,14 +307,22 @@ class MainActivity : ComponentActivity() {
                 LocalLanguageManager provides languageManager
             ) {
                 HomeMoneyTheme {
-                    Surface(
-                        modifier = Modifier.fillMaxSize(),
-                        color = MiuixTheme.colorScheme.background
-                    ) {
-                        HomeMoneyApp(
-                            context = localizedContext,
-                            checkLoginStatusUseCase = checkLoginStatusUseCase
-                        )
+                    // App-level glass backdrop. Only this ambient layer is recorded, so glass
+                    // surfaces refract the wallpaper instead of sampling themselves.
+                    HftGlassHost {
+                        // Root Scaffold supplies the popup host required by Overlay-based
+                        // GlassDialog / GlassBottomSheet, including screens without their own
+                        // Scaffold. Zero insets keep the existing per-screen inset handling.
+                        Scaffold(
+                            modifier = Modifier.fillMaxSize(),
+                            containerColor = Color.Transparent,
+                            contentWindowInsets = WindowInsets(0, 0, 0, 0),
+                        ) {
+                            HomeMoneyApp(
+                                context = localizedContext,
+                                checkLoginStatusUseCase = checkLoginStatusUseCase
+                            )
+                        }
                     }
                 }
             }

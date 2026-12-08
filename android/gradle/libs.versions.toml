@@ -6,10 +6,10 @@ compileSdk = "37"
 compileSdkMinor = "2"
 targetSdk = "37"
 
-agp = "9.5.1"
-kotlin = "2.4.21"
-kotlin-compose = "2.4.21"
-hilt = "2.60.1"
+agp = "9.5.3"
+kotlin = "2.5.0"
+kotlin-compose = "2.5.0"
+hilt = "2.61"
 google-services = "4.6.0"
 ksp = "2.3.11"
 protobuf-plugin = "0.10.1"
@@ -22,13 +22,14 @@ androidx-coordinatorlayout = "1.3.0"
 androidx-core = "1.19.1"
 androidx-splashscreen = "1.2.0"
 
-compose-bom = "2026.11.01"
+compose-bom = "2026.12.00"
 m3color = "2026.1"
 material = "1.14.0"
-miuix = "0.9.4"
+# 0.9.5-rc05 ships the OS4 liquid-glass component set and requires Kotlin 2.5.0 / Compose 1.13.0.
+miuix = "0.9.5-rc05"
 lifecycle = "2.11.1"
 nav3 = "1.2.2"
-kotlinxSerialization = "2.4.21"
+kotlinxSerialization = "2.5.0"
 kotlinxSerializationCore = "1.13.0"
 
 hilt-navigation = "1.4.0"
@@ -46,15 +47,15 @@ markdownRenderer = "0.46.0"
 
 paging = "3.5.3"
 
-coil = "3.6.3"
+coil = "3.7.0"
 
 security-crypto = "1.1.0"
-sqlcipher = "4.20.0"
+sqlcipher = "4.21.0"
 sqlite = "2.7.1"
 
 work-runtime = "2.12.0"
 
-fastexcel = "0.20.2"
+fastexcel = "0.20.3"
 aalto-xml = "1.4.0"
 xz = "1.12"
 
@@ -62,7 +63,7 @@ charty = "3.2.0"
 
 opencv = "5.1.0"
 
-grpc = "1.85.1"
+grpc = "1.86.0"
 protobuf = "4.36.2"
 
 javax-annotation = "1.3.2"
@@ -71,12 +72,15 @@ junit = "4.13.2"
 androidx-junit = "1.3.0"
 espresso = "3.7.0"
 
-mockk = "1.14.12"
+mockk = "1.14.13"
 
 cmake = "4.1.2"
 
 [libraries]
 kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }
+# Hilt 2.61 still pulls an older kotlin-metadata-jvm that cannot read Kotlin 2.5
+# class metadata (google/dagger#5415). Keep the KSP classpath in sync with Kotlin.
+kotlin-metadata-jvm = { group = "org.jetbrains.kotlin", name = "kotlin-metadata-jvm", version.ref = "kotlin" }
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
 kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutines" }
@@ -100,8 +104,14 @@ material-icons-extended = { group = "androidx.compose.material", name = "materia
 
 m3color = { group = "com.github.Kyant0", name = "m3color", version.ref = "m3color" }
 
+# Android-only builds keep the -android suffix; AARs stay separate in 0.9.5.
+# miuix-icons / miuix-glass-icons were removed in 0.9.5-rc03 (use miuix-icons-symbol).
+# miuix-shader was replaced by miuix-material in 0.9.5-beta01.
 miuix-ui = { group = "top.yukonga.miuix.kmp", name = "miuix-ui-android", version.ref = "miuix" }
 miuix-preference = { group = "top.yukonga.miuix.kmp", name = "miuix-preference-android", version.ref = "miuix" }
+miuix-icons-symbol = { group = "top.yukonga.miuix.kmp", name = "miuix-icons-symbol-android", version.ref = "miuix" }
+miuix-glass = { group = "top.yukonga.miuix.kmp", name = "miuix-glass-android", version.ref = "miuix" }
+miuix-material = { group = "top.yukonga.miuix.kmp", name = "miuix-material-android", version.ref = "miuix" }
 miuix-blur = { group = "top.yukonga.miuix.kmp", name = "miuix-blur-android", version.ref = "miuix" }
 
 lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }

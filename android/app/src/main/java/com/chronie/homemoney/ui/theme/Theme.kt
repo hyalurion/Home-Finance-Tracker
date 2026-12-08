@@ -129,6 +129,10 @@ private fun m3colorToMiuix(keyColor: Color, isDark: Boolean, style: PaletteStyle
         onSurface = scheme.onSurface.toColor(),
         surfaceVariant = scheme.surfaceVariant.toColor(),
         onSurfaceSecondary = scheme.onSurfaceVariant.toColor(),
+        // 0.9.5-rc05 reworked the surfaceContainer* defaults for glass hierarchy.
+        // Pin every step from the active palette so glass fills stay distinguishable.
+        surfaceContainer = scheme.surfaceContainer.toColor(),
+        surfaceContainerHigh = scheme.surfaceContainerHigh.toColor(),
         surfaceContainerHighest = scheme.surfaceContainerHighest.toColor(),
         error = scheme.error.toColor(),
         errorContainer = scheme.errorContainer.toColor(),

@@ -20,37 +20,37 @@
   {
     "group": "androidx.compose.ui",
     "name": "ui",
-    "version": "1.13.0",
+    "version": "1.13.1",
     "fullName": "androidx.compose.ui:ui"
   },
   {
     "group": "androidx.compose.ui",
     "name": "ui-graphics",
-    "version": "1.13.0",
+    "version": "1.13.1",
     "fullName": "androidx.compose.ui:ui-graphics"
   },
   {
     "group": "androidx.compose.ui",
     "name": "ui-test-manifest",
-    "version": "1.13.0",
+    "version": "1.13.1",
     "fullName": "androidx.compose.ui:ui-test-manifest"
   },
   {
     "group": "androidx.compose.ui",
     "name": "ui-tooling",
-    "version": "1.13.0",
+    "version": "1.13.1",
     "fullName": "androidx.compose.ui:ui-tooling"
   },
   {
     "group": "androidx.compose.ui",
     "name": "ui-tooling-preview",
-    "version": "1.13.0",
+    "version": "1.13.1",
     "fullName": "androidx.compose.ui:ui-tooling-preview"
   },
   {
     "group": "androidx.compose",
     "name": "compose-bom",
-    "version": "2026.11.01",
+    "version": "2026.12.00",
     "fullName": "androidx.compose:compose-bom"
   },
   {
@@ -182,7 +182,7 @@
   {
     "group": "com.google.dagger",
     "name": "hilt-android",
-    "version": "2.60.1",
+    "version": "2.61",
     "fullName": "com.google.dagger:hilt-android"
   },
   {
@@ -230,31 +230,31 @@
   {
     "group": "io.coil-kt.coil3",
     "name": "coil-compose",
-    "version": "3.6.3",
+    "version": "3.7.0",
     "fullName": "io.coil-kt.coil3:coil-compose"
   },
   {
     "group": "io.coil-kt.coil3",
     "name": "coil-network-okhttp",
-    "version": "3.6.3",
+    "version": "3.7.0",
     "fullName": "io.coil-kt.coil3:coil-network-okhttp"
   },
   {
     "group": "io.grpc",
     "name": "grpc-okhttp",
-    "version": "1.85.1",
+    "version": "1.86.0",
     "fullName": "io.grpc:grpc-okhttp"
   },
   {
     "group": "io.grpc",
     "name": "grpc-protobuf-lite",
-    "version": "1.85.1",
+    "version": "1.86.0",
     "fullName": "io.grpc:grpc-protobuf-lite"
   },
   {
     "group": "io.grpc",
     "name": "grpc-stub",
-    "version": "1.85.1",
+    "version": "1.86.0",
     "fullName": "io.grpc:grpc-stub"
   },
   {
@@ -266,25 +266,25 @@
   {
     "group": "net.zetetic",
     "name": "sqlcipher-android",
-    "version": "4.20.0",
+    "version": "4.21.0",
     "fullName": "net.zetetic:sqlcipher-android"
   },
   {
     "group": "org.dhatim",
     "name": "fastexcel",
-    "version": "0.20.2",
+    "version": "0.20.3",
     "fullName": "org.dhatim:fastexcel"
   },
   {
     "group": "org.dhatim",
     "name": "fastexcel-reader",
-    "version": "0.20.2",
+    "version": "0.20.3",
     "fullName": "org.dhatim:fastexcel-reader"
   },
   {
     "group": "org.jetbrains.kotlin",
     "name": "kotlin-stdlib",
-    "version": "2.4.21",
+    "version": "2.5.0",
     "fullName": "org.jetbrains.kotlin:kotlin-stdlib"
   },
   {
@@ -314,19 +314,37 @@
   {
     "group": "top.yukonga.miuix.kmp",
     "name": "miuix-blur-android",
-    "version": "0.9.4",
+    "version": "0.9.5-rc05",
     "fullName": "top.yukonga.miuix.kmp:miuix-blur-android"
   },
   {
     "group": "top.yukonga.miuix.kmp",
+    "name": "miuix-glass-android",
+    "version": "0.9.5-rc05",
+    "fullName": "top.yukonga.miuix.kmp:miuix-glass-android"
+  },
+  {
+    "group": "top.yukonga.miuix.kmp",
+    "name": "miuix-icons-symbol-android",
+    "version": "0.9.5-rc05",
+    "fullName": "top.yukonga.miuix.kmp:miuix-icons-symbol-android"
+  },
+  {
+    "group": "top.yukonga.miuix.kmp",
+    "name": "miuix-material-android",
+    "version": "0.9.5-rc05",
+    "fullName": "top.yukonga.miuix.kmp:miuix-material-android"
+  },
+  {
+    "group": "top.yukonga.miuix.kmp",
     "name": "miuix-preference-android",
-    "version": "0.9.4",
+    "version": "0.9.5-rc05",
     "fullName": "top.yukonga.miuix.kmp:miuix-preference-android"
   },
   {
     "group": "top.yukonga.miuix.kmp",
     "name": "miuix-ui-android",
-    "version": "0.9.4",
+    "version": "0.9.5-rc05",
     "fullName": "top.yukonga.miuix.kmp:miuix-ui-android"
   }
 ]

@@ -175,8 +175,13 @@ dependencies {
     implementation(libs.material)
     implementation(libs.m3color)
     implementation(libs.material.icons.extended)
+    // Miuix 0.9.5-rc05: HyperOS UI plus the OS4 liquid-glass component set.
+    // Declare glass/material/blur explicitly so direct imports stay stable across upgrades.
     implementation(libs.miuix.ui)
     implementation(libs.miuix.preference)
+    implementation(libs.miuix.icons.symbol)
+    implementation(libs.miuix.glass)
+    implementation(libs.miuix.material)
     implementation(libs.miuix.blur)
     implementation(libs.androidx.activity.compose)
     implementation(libs.lifecycle.runtime.compose)
@@ -189,6 +194,10 @@ dependencies {
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    // Hilt's bundled kotlin-metadata-jvm rejects Kotlin 2.5 metadata (dagger#5415).
+    // Declaring it directly on the KSP configuration raises the whole processor
+    // classpath (Hilt, AndroidX Hilt, Room) to the Kotlin version in use.
+    ksp(libs.kotlin.metadata.jvm)
     implementation(libs.hilt.navigation.compose)
 
     implementation(libs.datastore.preferences)

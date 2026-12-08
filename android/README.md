@@ -98,11 +98,11 @@ Native Android client providing a complete mobile household finance management e
 ### Core
 | Category | Tech | Version |
 |----------|------|---------|
-| Language | Kotlin | 2.4.10 |
-| AGP | Android Gradle Plugin | 9.3.0 |
-| KSP | Kotlin Symbol Processing | 2.4.10 |
-| UI | Jetpack Compose BOM | 2026.06.01 |
-| DI | Hilt | 2.60.1 |
+| Language | Kotlin | 2.5.0 |
+| AGP | Android Gradle Plugin | 9.5.3 |
+| KSP | Kotlin Symbol Processing | 2.3.11 |
+| UI | Jetpack Compose BOM | 2026.12.00 |
+| DI | Hilt | 2.61 |
 
 ### Data & Network
 | Category | Tech | Version |
@@ -118,8 +118,9 @@ Native Android client providing a complete mobile household finance management e
 | Material | MDC Android | 1.14.0 |
 | Navigation | Navigation Compose | 2.9.8 |
 | Pagination | Paging 3 + Compose | 3.5.0 |
-| Image | Coil Compose | 3.5.0 |
-| Framework | Miuix (HyperOS) | 0.9.3 |
+| Image | Coil Compose | 3.7.0 |
+| Framework | Miuix (HyperOS) | 0.9.5-rc05 |
+| Liquid glass | miuix-glass / miuix-material / miuix-blur | 0.9.5-rc05 |
 
 ### Utility Libraries
 | Category | Tech | Version |
