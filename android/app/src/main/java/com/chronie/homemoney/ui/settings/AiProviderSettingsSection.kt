@@ -9,9 +9,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.Ok
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -32,7 +33,6 @@ import com.chronie.homemoney.ui.components.CircularIconButton
 import com.chronie.homemoney.ui.components.ExpressiveSwitch
 import com.chronie.homemoney.ui.glass.Button
 import top.yukonga.miuix.kmp.basic.HorizontalDivider
-import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import com.chronie.homemoney.ui.glass.TextButton
 import com.chronie.homemoney.ui.glass.TextField
@@ -227,8 +227,8 @@ fun AiProviderSettingsSection(
             verticalAlignment = Alignment.CenterVertically
         ) {
             CircularIconButton(onClick = { deleteTarget = null }) {
-                Icon(
-                    imageVector = Icons.Default.Close,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Close1,
                     contentDescription = context.getString(R.string.cancel),
                     tint = MiuixTheme.colorScheme.onBackground
                 )
@@ -239,8 +239,8 @@ fun AiProviderSettingsSection(
                     deleteTarget = null
                 }
             ) {
-                Icon(
-                    imageVector = Icons.Default.Check,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Ok,
                     contentDescription = context.getString(R.string.settings_ai_provider_delete),
                     tint = MiuixTheme.colorScheme.error
                 )
@@ -319,8 +319,8 @@ private fun AiProviderEditorDialog(
         ),
         startAction = {
             CircularIconButton(onClick = onDismiss) {
-                Icon(
-                    imageVector = Icons.Default.Close,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Close1,
                     contentDescription = context.getString(R.string.cancel),
                     tint = MiuixTheme.colorScheme.onBackground
                 )
@@ -328,8 +328,8 @@ private fun AiProviderEditorDialog(
         },
         endAction = {
             CircularIconButton(onClick = { saveProvider() }) {
-                Icon(
-                    imageVector = Icons.Default.Check,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Ok,
                     contentDescription = context.getString(R.string.settings_ai_provider_save),
                     tint = MiuixTheme.colorScheme.primary
                 )

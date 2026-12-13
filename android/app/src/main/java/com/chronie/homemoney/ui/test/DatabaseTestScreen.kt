@@ -5,11 +5,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.MoreVert
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Add
+import top.yukonga.miuix.kmp.icon.symbol.ChevronBackward
+import top.yukonga.miuix.kmp.icon.symbol.Delete
+import top.yukonga.miuix.kmp.icon.symbol.More
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,7 +25,6 @@ import com.chronie.homemoney.ui.scroll.RegisterScrollToTop
 import com.chronie.homemoney.ui.expense.formatDateByLocale
 import com.chronie.homemoney.ui.glass.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
-import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Text
 import com.chronie.homemoney.ui.glass.TopAppBar
@@ -58,7 +58,7 @@ fun DatabaseTestScreen(
                 scrollBehavior = scrollBehavior,
                 navigationIcon = {
                     CircularIconButton(onClick = onNavigateBack, modifier = Modifier.padding(start = 8.dp, end = 4.dp)) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = context.getString(R.string.back))
+                        SymbolIcon(MiuixIcons.Symbol.ChevronBackward, contentDescription = context.getString(R.string.back))
                     }
                 },
                 actions = {
@@ -68,8 +68,8 @@ fun DatabaseTestScreen(
                                 DropdownItem(
                                     text = context.getString(R.string.add_test_data),
                                     icon = { modifier ->
-                                        Icon(
-                                            imageVector = Icons.Default.Add,
+                                        SymbolIcon(
+                                            symbol = MiuixIcons.Symbol.Add,
                                             contentDescription = null,
                                             modifier = modifier
                                         )
@@ -88,8 +88,8 @@ fun DatabaseTestScreen(
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                                         ) {
-                                            Icon(
-                                                imageVector = Icons.Default.Delete,
+                                            SymbolIcon(
+                                                symbol = MiuixIcons.Symbol.Delete,
                                                 contentDescription = null,
                                                 tint = MiuixTheme.colorScheme.error
                                             )
@@ -111,7 +111,7 @@ fun DatabaseTestScreen(
                             summaryColor = MiuixTheme.colorScheme.onSurfaceSecondary
                         )
                     ) {
-                        Icon(Icons.Default.MoreVert, contentDescription = context.getString(R.string.common_more_functions))
+                        SymbolIcon(MiuixIcons.Symbol.More, contentDescription = context.getString(R.string.common_more_functions))
                     }
                 }
             )

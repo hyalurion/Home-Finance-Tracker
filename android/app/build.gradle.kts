@@ -172,9 +172,7 @@ dependencies {
     implementation(libs.compose.ui.graphics)
     implementation(libs.compose.ui.tooling.preview)
 
-    implementation(libs.material)
     implementation(libs.m3color)
-    implementation(libs.material.icons.extended)
     // Miuix 0.9.5-rc05: HyperOS UI plus the OS4 liquid-glass component set.
     // Declare glass/material/blur explicitly so direct imports stay stable across upgrades.
     implementation(libs.miuix.ui)

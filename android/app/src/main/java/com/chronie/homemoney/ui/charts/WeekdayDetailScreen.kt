@@ -6,8 +6,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.ChevronBackward
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -23,7 +24,6 @@ import com.chronie.homemoney.ui.scroll.RegisterScrollToTop
 import java.text.NumberFormat
 import com.chronie.homemoney.ui.glass.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
-import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Scaffold
 import com.chronie.homemoney.ui.glass.SmallTopAppBar
 import top.yukonga.miuix.kmp.basic.Text
@@ -69,8 +69,8 @@ fun WeekdayDetailScreen(
                         onClick = onNavigateBack,
                         modifier = Modifier.padding(start = 8.dp, end = 4.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        SymbolIcon(
+                            symbol = MiuixIcons.Symbol.ChevronBackward,
                             contentDescription = context.getString(R.string.back)
                         )
                     }

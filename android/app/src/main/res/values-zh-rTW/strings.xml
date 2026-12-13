@@ -13,8 +13,11 @@
     <string name="currency_follow_language">跟隨語言</string>
     <string name="api_key_set">已設定：%s…</string>
     <string name="developer_tools">開發人員工具</string>
-    <string name="theme_settings">主題設定</string>
-    <string name="features_settings">功能設定</string>
+    <string name="theme_settings">個人化設定</string>
+    <string name="theme_settings_description">管理語言、貨幣、主題外觀與預算</string>
+    <string name="appearance_theme_section">主題外觀</string>
+    <string name="features_settings">AI功能設定</string>
+    <string name="features_settings_description">管理本機 AI 模型及相關功能</string>
     <string name="dynamic_color">動態色彩</string>
     <string name="dynamic_color_description">使用桌布顏色</string>
     <string name="manual_color_selection">手動選擇色彩</string>

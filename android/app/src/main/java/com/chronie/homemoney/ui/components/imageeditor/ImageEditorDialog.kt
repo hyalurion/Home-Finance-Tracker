@@ -25,13 +25,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.RotateRight
-import androidx.compose.material.icons.automirrored.filled.Undo
-import androidx.compose.material.icons.filled.AutoFixHigh
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Restore
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.MagicClone
+import top.yukonga.miuix.kmp.icon.symbol.Ok
+import top.yukonga.miuix.kmp.icon.symbol.Reset
+import top.yukonga.miuix.kmp.icon.symbol.RotateLeft
+import top.yukonga.miuix.kmp.icon.symbol.Undo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -293,7 +294,7 @@ fun ImageEditorDialog(
                             onClick = { dismissWithAnimation() },
                             modifier = Modifier.align(Alignment.CenterStart)
                         ) {
-                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.cancel), tint = MiuixTheme.colorScheme.onBackground)
+                            SymbolIcon(MiuixIcons.Symbol.Close1, contentDescription = stringResource(R.string.cancel), tint = MiuixTheme.colorScheme.onBackground)
                         }
 
                         // Centered title
@@ -309,7 +310,7 @@ fun ImageEditorDialog(
                             onClick = { confirmWithAnimation() },
                             modifier = Modifier.align(Alignment.CenterEnd)
                         ) {
-                            Icon(Icons.Default.Check, contentDescription = stringResource(R.string.confirm), tint = MiuixTheme.colorScheme.primary)
+                            SymbolIcon(MiuixIcons.Symbol.Ok, contentDescription = stringResource(R.string.confirm), tint = MiuixTheme.colorScheme.primary)
                         }
                     }
 
@@ -563,7 +564,14 @@ fun ImageEditorDialog(
                         ) {
                             // Rotate 90 degrees clockwise with animation
                             EditorToolButton(
-                                icon = { Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = "旋转", tint = MiuixTheme.colorScheme.onBackground) },
+                                icon = {
+                                    SymbolIcon(
+                                        MiuixIcons.Symbol.RotateLeft,
+                                        contentDescription = "旋转",
+                                        tint = MiuixTheme.colorScheme.onBackground,
+                                        flipHorizontal = true
+                                    )
+                                },
                                 onClick = {
                                     if (isRotating) return@EditorToolButton
                                     isRotating = true
@@ -589,8 +597,8 @@ fun ImageEditorDialog(
                             if (enableEraser) {
                                 EditorToolButton(
                                     icon = {
-                                        Icon(
-                                            Icons.Default.AutoFixHigh,
+                                        SymbolIcon(
+                                            MiuixIcons.Symbol.MagicClone,
                                             contentDescription = "橡皮擦",
                                             tint = if (eraserMode) MiuixTheme.colorScheme.primary else MiuixTheme.colorScheme.onBackground
                                         )
@@ -600,12 +608,12 @@ fun ImageEditorDialog(
                             }
                             // Undo last step
                             EditorToolButton(
-                                icon = { Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = "撤销", tint = MiuixTheme.colorScheme.onBackground) },
+                                icon = { SymbolIcon(MiuixIcons.Symbol.Undo, contentDescription = "撤销", tint = MiuixTheme.colorScheme.onBackground, autoMirror = true) },
                                 onClick = { undoLastStep() }
                             )
                             // Return to initial state
                             EditorToolButton(
-                                icon = { Icon(Icons.Default.Restore, contentDescription = "初始", tint = MiuixTheme.colorScheme.onBackground) },
+                                icon = { SymbolIcon(MiuixIcons.Symbol.Reset, contentDescription = "初始", tint = MiuixTheme.colorScheme.onBackground) },
                                 onClick = { resetToInitial() }
                             )
                         }

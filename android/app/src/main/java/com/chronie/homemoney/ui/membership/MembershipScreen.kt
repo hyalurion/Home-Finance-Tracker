@@ -2,8 +2,9 @@ package com.chronie.homemoney.ui.membership
 
 import android.content.Context
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.RemoveContact
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,7 +17,6 @@ import com.chronie.homemoney.ui.glass.Button
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import com.chronie.homemoney.ui.glass.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
-import top.yukonga.miuix.kmp.basic.Icon
 import com.chronie.homemoney.ui.glass.IconButton
 import top.yukonga.miuix.kmp.basic.Scaffold
 import com.chronie.homemoney.ui.glass.SmallTopAppBar
@@ -51,8 +51,8 @@ fun MembershipScreen(
                 title = context.getString(R.string.membership_title),
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        SymbolIcon(
+                            symbol = MiuixIcons.Symbol.RemoveContact,
                             contentDescription = context.getString(R.string.back)
                         )
                     }

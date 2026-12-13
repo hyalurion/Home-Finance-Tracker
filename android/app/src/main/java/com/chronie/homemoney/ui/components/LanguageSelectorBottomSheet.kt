@@ -15,9 +15,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.Ok
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,7 +32,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.chronie.homemoney.R
 import com.chronie.homemoney.core.common.Language
-import top.yukonga.miuix.kmp.basic.Icon
 import com.chronie.homemoney.ui.glass.IconButton
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
@@ -102,7 +101,7 @@ fun LanguageSelectorBottomSheet(
                             searchText = ""
                             focusRequester.requestFocus()
                         }) {
-                            Icon(Icons.Default.Close, contentDescription = context.getString(R.string.cancel))
+                            SymbolIcon(MiuixIcons.Symbol.Close1, contentDescription = context.getString(R.string.cancel))
                         }
                     }
                 } else null,
@@ -177,8 +176,8 @@ private fun LanguageItem(
                 )
             }
             if (isSelected) {
-                Icon(
-                    imageVector = Icons.Default.Check,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Ok,
                     contentDescription = null,
                     tint = MiuixTheme.colorScheme.primary
                 )

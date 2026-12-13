@@ -24,11 +24,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DateRange
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.CallOutMenu
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.Ok
+import top.yukonga.miuix.kmp.icon.symbol.Schedule
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -63,7 +64,6 @@ import com.chronie.homemoney.ui.glass.Button
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import com.chronie.homemoney.ui.glass.Card
 import com.chronie.homemoney.ui.glass.DropdownImpl
-import top.yukonga.miuix.kmp.basic.Icon
 import com.chronie.homemoney.ui.glass.IconButton
 import top.yukonga.miuix.kmp.basic.ListPopupColumn
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
@@ -142,8 +142,8 @@ fun ChartsScreen(
                                     style = MiuixTheme.textStyles.body2,
                                     color = MiuixTheme.colorScheme.primary
                                 )
-                                Icon(
-                                    imageVector = Icons.Default.ArrowDropDown,
+                                SymbolIcon(
+                                    symbol = MiuixIcons.Symbol.CallOutMenu,
                                     contentDescription = null,
                                     tint = MiuixTheme.colorScheme.primary,
                                     modifier = Modifier.size(16.dp)
@@ -175,8 +175,8 @@ fun ChartsScreen(
                         // Time Range Selector
                         Box {
                             IconButton(onClick = { showTimeRangePopup = true }) {
-                                Icon(
-                                    imageVector = Icons.Default.DateRange,
+                                SymbolIcon(
+                                    symbol = MiuixIcons.Symbol.Schedule,
                                     contentDescription = "Select time range"
                                 )
                             }
@@ -817,8 +817,8 @@ private fun CustomRangeBottomSheet(
         onDismissRequest = onDismiss,
         startAction = {
             CircularIconButton(onClick = onDismiss) {
-                Icon(
-                    Icons.Default.Close,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Close1,
                     contentDescription = context.getString(R.string.cancel),
                     tint = MiuixTheme.colorScheme.onBackground
                 )
@@ -831,8 +831,8 @@ private fun CustomRangeBottomSheet(
                 },
                 enabled = !startDate.isAfter(endDate)
             ) {
-                Icon(
-                    Icons.Default.Check,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Ok,
                     contentDescription = context.getString(R.string.confirm),
                     tint = MiuixTheme.colorScheme.primary
                 )
@@ -869,8 +869,8 @@ private fun CustomRangeBottomSheet(
                             style = MiuixTheme.textStyles.body1
                         )
                     }
-                    Icon(
-                        Icons.Default.DateRange,
+                    SymbolIcon(
+                        MiuixIcons.Symbol.Schedule,
                         contentDescription = context.getString(R.string.expense_list_filter_start_date),
                         tint = MiuixTheme.colorScheme.onSurfaceSecondary
                     )
@@ -901,8 +901,8 @@ private fun CustomRangeBottomSheet(
                             style = MiuixTheme.textStyles.body1
                         )
                     }
-                    Icon(
-                        Icons.Default.DateRange,
+                    SymbolIcon(
+                        MiuixIcons.Symbol.Schedule,
                         contentDescription = context.getString(R.string.expense_list_filter_end_date),
                         tint = MiuixTheme.colorScheme.onSurfaceSecondary
                     )

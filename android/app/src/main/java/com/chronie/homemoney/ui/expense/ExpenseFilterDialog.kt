@@ -12,10 +12,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Close
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Clear
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.Ok
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,7 +37,6 @@ import com.chronie.homemoney.ui.scroll.RegisterScrollToTop
 import com.chronie.homemoney.ui.glass.Button
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.Checkbox
-import top.yukonga.miuix.kmp.basic.Icon
 import com.chronie.homemoney.ui.glass.IconButton
 import top.yukonga.miuix.kmp.basic.Text
 import com.chronie.homemoney.ui.glass.TextField
@@ -77,8 +77,8 @@ fun ExpenseFilterDialog(
         title = context.getString(R.string.expense_list_filter_title),
         startAction = {
             CircularIconButton(onClick = onDismiss) {
-                Icon(
-                    Icons.Default.Close,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Close1,
                     contentDescription = context.getString(R.string.cancel),
                     tint = MiuixTheme.colorScheme.onBackground
                 )
@@ -100,8 +100,8 @@ fun ExpenseFilterDialog(
                     onDismiss()
                 }
             ) {
-                Icon(
-                    Icons.Default.Check,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Ok,
                     contentDescription = context.getString(R.string.expense_list_apply_filters),
                     tint = MiuixTheme.colorScheme.primary
                 )
@@ -277,8 +277,8 @@ fun ExpenseTypeSelector(
         title = context.getString(R.string.expense_list_filter_select_types),
         startAction = {
             CircularIconButton(onClick = onDismiss) {
-                Icon(
-                    Icons.Default.Close,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Close1,
                     contentDescription = context.getString(R.string.cancel),
                     tint = MiuixTheme.colorScheme.onBackground
                 )
@@ -286,8 +286,8 @@ fun ExpenseTypeSelector(
         },
         endAction = {
             CircularIconButton(onClick = { onConfirm(tempSelectedTypes) }) {
-                Icon(
-                    Icons.Default.Check,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Ok,
                     contentDescription = context.getString(R.string.confirm),
                     tint = MiuixTheme.colorScheme.primary
                 )
@@ -324,7 +324,7 @@ fun ExpenseTypeSelector(
                     trailingIcon = {
                         if (searchQuery.isNotEmpty()) {
                             IconButton(onClick = { searchQuery = "" }) {
-                                Icon(Icons.Default.Clear, contentDescription = context.getString(R.string.clear))
+                                SymbolIcon(MiuixIcons.Symbol.Clear, contentDescription = context.getString(R.string.clear))
                             }
                         }
                     },

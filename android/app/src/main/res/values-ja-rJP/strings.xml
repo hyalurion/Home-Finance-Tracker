@@ -13,8 +13,11 @@
     <string name="currency_follow_language">言語に従う</string>
     <string name="api_key_set">設定済み：%s</string>
     <string name="developer_tools">開発者ツール</string>
-    <string name="theme_settings">テーマ設定</string>
-    <string name="features_settings">機能設定</string>
+    <string name="theme_settings">パーソナライズ</string>
+    <string name="theme_settings_description">言語、通貨、テーマ、予算の設定</string>
+    <string name="appearance_theme_section">テーマの外観</string>
+    <string name="features_settings">AI機能</string>
+    <string name="features_settings_description">端末内AIモデルと関連機能を管理</string>
     <string name="dynamic_color">ダイナミックカラー</string>
     <string name="dynamic_color_description">壁紙の色に合わせて変化</string>
     <string name="manual_color_selection">手動で色を選択</string>

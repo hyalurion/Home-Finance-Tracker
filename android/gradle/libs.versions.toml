@@ -24,9 +24,8 @@ androidx-splashscreen = "1.2.0"
 
 compose-bom = "2026.12.00"
 m3color = "2026.1"
-material = "1.14.0"
 # 0.9.5-rc05 ships the OS4 liquid-glass component set and requires Kotlin 2.5.0 / Compose 1.13.0.
-miuix = "0.9.5-rc05"
+miuix = "0.9.5-rc06"
 lifecycle = "2.11.1"
 nav3 = "1.2.2"
 kotlinxSerialization = "2.5.0"
@@ -98,9 +97,6 @@ compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling
 compose-ui-test = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
 compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
-
-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
 
 m3color = { group = "com.github.Kyant0", name = "m3color", version.ref = "m3color" }
 

@@ -14,11 +14,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Add
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.Delete
+import top.yukonga.miuix.kmp.icon.symbol.Ok
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,7 +36,6 @@ import com.chronie.homemoney.domain.model.chat.ChatConversation
 import com.chronie.homemoney.ui.components.CircularIconButton
 import com.chronie.homemoney.ui.glass.Button
 import top.yukonga.miuix.kmp.basic.HorizontalDivider
-import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import com.chronie.homemoney.ui.glass.TextButton
 import com.chronie.homemoney.ui.glass.TextField
@@ -65,8 +65,8 @@ fun ChatHistorySheet(
         title = stringResource(R.string.chat_history),
         startAction = {
             CircularIconButton(onClick = onDismiss) {
-                Icon(
-                    imageVector = Icons.Default.Close,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Close1,
                     contentDescription = stringResource(R.string.cancel),
                     tint = MiuixTheme.colorScheme.onBackground
                 )
@@ -80,8 +80,8 @@ fun ChatHistorySheet(
                 .padding(16.dp)
         ) {
             Button(onClick = { onNew(); onDismiss() }, modifier = Modifier.fillMaxWidth()) {
-                Icon(
-                    imageVector = Icons.Default.Add,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Add,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp)
                 )
@@ -131,8 +131,8 @@ fun ChatHistorySheet(
             verticalAlignment = Alignment.CenterVertically
         ) {
             CircularIconButton(onClick = { pendingDeleteId = null }) {
-                Icon(
-                    imageVector = Icons.Default.Close,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Close1,
                     contentDescription = stringResource(R.string.cancel),
                     tint = MiuixTheme.colorScheme.onBackground
                 )
@@ -143,8 +143,8 @@ fun ChatHistorySheet(
                     pendingDeleteId = null
                 }
             ) {
-                Icon(
-                    imageVector = Icons.Default.Check,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Ok,
                     contentDescription = stringResource(R.string.confirm),
                     tint = MiuixTheme.colorScheme.error
                 )
@@ -164,8 +164,8 @@ fun ChatHistorySheet(
             verticalAlignment = Alignment.CenterVertically
         ) {
             CircularIconButton(onClick = { confirmClearAll = false }) {
-                Icon(
-                    imageVector = Icons.Default.Close,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Close1,
                     contentDescription = stringResource(R.string.cancel),
                     tint = MiuixTheme.colorScheme.onBackground
                 )
@@ -177,8 +177,8 @@ fun ChatHistorySheet(
                     onDismiss()
                 }
             ) {
-                Icon(
-                    imageVector = Icons.Default.Check,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Ok,
                     contentDescription = stringResource(R.string.confirm),
                     tint = MiuixTheme.colorScheme.error
                 )
@@ -216,8 +216,8 @@ private fun HistoryRow(
             )
         }
         if (isActive) {
-            Icon(
-                imageVector = Icons.Default.Check,
+            SymbolIcon(
+                symbol = MiuixIcons.Symbol.Ok,
                 contentDescription = null,
                 tint = MiuixTheme.colorScheme.primary,
                 modifier = Modifier.size(18.dp)
@@ -225,8 +225,8 @@ private fun HistoryRow(
             Spacer(modifier = Modifier.width(8.dp))
         }
         CircularIconButton(onClick = onDelete, size = 32.dp) {
-            Icon(
-                imageVector = Icons.Default.Delete,
+            SymbolIcon(
+                symbol = MiuixIcons.Symbol.Delete,
                 contentDescription = stringResource(R.string.chat_delete_conversation),
                 tint = MiuixTheme.colorScheme.error,
                 modifier = Modifier.size(16.dp)
@@ -253,8 +253,8 @@ fun ChatEditMessageSheet(
         title = stringResource(R.string.chat_edit_title),
         startAction = {
             CircularIconButton(onClick = onDismiss) {
-                Icon(
-                    imageVector = Icons.Default.Close,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Close1,
                     contentDescription = stringResource(R.string.cancel),
                     tint = MiuixTheme.colorScheme.onBackground
                 )
@@ -262,8 +262,8 @@ fun ChatEditMessageSheet(
         },
         endAction = {
             CircularIconButton(onClick = onSubmit) {
-                Icon(
-                    imageVector = Icons.Default.Check,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Ok,
                     contentDescription = stringResource(R.string.confirm),
                     tint = MiuixTheme.colorScheme.primary
                 )
@@ -311,8 +311,8 @@ fun ChatProviderPickerSheet(
         title = stringResource(R.string.chat_provider_picker_title),
         startAction = {
             CircularIconButton(onClick = onDismiss) {
-                Icon(
-                    imageVector = Icons.Default.Close,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Close1,
                     contentDescription = stringResource(R.string.cancel),
                     tint = MiuixTheme.colorScheme.onBackground
                 )
@@ -353,8 +353,8 @@ fun ChatProviderPickerSheet(
                         )
                     }
                     if (provider.id == activeId) {
-                        Icon(
-                            imageVector = Icons.Default.Check,
+                        SymbolIcon(
+                            symbol = MiuixIcons.Symbol.Ok,
                             contentDescription = null,
                             tint = MiuixTheme.colorScheme.primary,
                             modifier = Modifier.size(18.dp)

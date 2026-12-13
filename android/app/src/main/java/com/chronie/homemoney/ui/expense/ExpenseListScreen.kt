@@ -17,16 +17,16 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.FilterList
-import androidx.compose.material.icons.filled.FilterListOff
-import androidx.compose.material.icons.filled.Translate
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Add
+import top.yukonga.miuix.kmp.icon.symbol.AiWriting
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.Delete
+import top.yukonga.miuix.kmp.icon.symbol.Ok
+import top.yukonga.miuix.kmp.icon.symbol.Rename
+import top.yukonga.miuix.kmp.icon.symbol.Tune
+import top.yukonga.miuix.kmp.icon.symbol.Translate
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -62,7 +62,6 @@ import top.yukonga.miuix.kmp.basic.DropdownEntry
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.HorizontalDivider
 import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
-import top.yukonga.miuix.kmp.basic.Icon
 import com.chronie.homemoney.ui.glass.IconButton
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.PullToRefresh
@@ -75,6 +74,8 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.utils.PressFeedbackType
 import com.chronie.homemoney.ui.glass.WindowBottomSheet
 import com.chronie.homemoney.ui.glass.WindowDialog
+import top.yukonga.miuix.kmp.icon.symbol.Clear
+import top.yukonga.miuix.kmp.icon.symbol.Filter
 import kotlin.time.Duration.Companion.milliseconds
 
 /**
@@ -139,16 +140,16 @@ fun ExpenseListScreen(
                         // AI chat is now a first-class entry sitting immediately to the
                         // left of the add button, instead of a hidden dropdown item.
                         CircularIconButton(onClick = onNavigateToAIChat) {
-                            Icon(
-                                imageVector = Icons.Default.AutoAwesome,
+                            SymbolIcon(
+                                symbol = MiuixIcons.Symbol.AiWriting,
                                 contentDescription = context.getString(R.string.ai_chat_title),
                                 tint = MiuixTheme.colorScheme.primary
                             )
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         CircularIconButton(onClick = onNavigateToAddExpense) {
-                            Icon(
-                                imageVector = Icons.Default.Add,
+                            SymbolIcon(
+                                symbol = MiuixIcons.Symbol.Add,
                                 contentDescription = context.getString(R.string.add_expense_title)
                             )
                         }
@@ -179,8 +180,8 @@ fun ExpenseListScreen(
                                 DropdownItem(
                                     text = context.getString(R.string.common_filter),
                                     icon = { modifier ->
-                                        Icon(
-                                            imageVector = Icons.Default.FilterList,
+                                        SymbolIcon(
+                                            symbol = MiuixIcons.Symbol.Filter,
                                             contentDescription = null,
                                             modifier = modifier
                                         )
@@ -190,8 +191,8 @@ fun ExpenseListScreen(
                                 DropdownItem(
                                     text = context.getString(R.string.expense_list_clear_filters),
                                     icon = { modifier ->
-                                        Icon(
-                                            imageVector = Icons.Default.FilterListOff,
+                                        SymbolIcon(
+                                            symbol = MiuixIcons.Symbol.Clear,
                                             contentDescription = null,
                                             modifier = modifier
                                         )
@@ -202,8 +203,8 @@ fun ExpenseListScreen(
                         )
 
                         WindowIconCascadingDropdownMenu(entry = filterMenuEntry) {
-                            Icon(
-                                imageVector = Icons.Default.FilterList,
+                            SymbolIcon(
+                                symbol = MiuixIcons.Symbol.Tune,
                                 contentDescription = context.getString(R.string.common_filter)
                             )
                         }
@@ -703,8 +704,8 @@ fun LongPressExpenseItem(
                             contentColor = MiuixTheme.colorScheme.onPrimaryContainer
                         )
                     ) {
-                        Icon(
-                            imageVector = Icons.Filled.Edit,
+                        SymbolIcon(
+                            symbol = MiuixIcons.Symbol.Rename,
                             contentDescription = "Edit",
                             modifier = Modifier.size(20.dp)
                         )
@@ -723,8 +724,8 @@ fun LongPressExpenseItem(
                             contentColor = MiuixTheme.colorScheme.onErrorContainer
                         )
                     ) {
-                        Icon(
-                            imageVector = Icons.Filled.Delete,
+                        SymbolIcon(
+                            symbol = MiuixIcons.Symbol.Delete,
                             contentDescription = "Delete",
                             modifier = Modifier.size(20.dp)
                         )
@@ -748,8 +749,8 @@ fun LongPressExpenseItem(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 CircularIconButton(onClick = { cancelDelete() }) {
-                    Icon(
-                        Icons.Default.Close,
+                    SymbolIcon(
+                        MiuixIcons.Symbol.Close1,
                         contentDescription = context.getString(R.string.cancel),
                         tint = MiuixTheme.colorScheme.onBackground
                     )
@@ -757,8 +758,8 @@ fun LongPressExpenseItem(
                 CircularIconButton(
                     onClick = { handleFirstConfirm() }
                 ) {
-                    Icon(
-                        Icons.Default.Check,
+                    SymbolIcon(
+                        MiuixIcons.Symbol.Ok,
                         contentDescription = context.getString(R.string.confirm),
                         tint = MiuixTheme.colorScheme.primary
                     )
@@ -779,8 +780,8 @@ fun LongPressExpenseItem(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 CircularIconButton(onClick = { cancelDelete() }) {
-                    Icon(
-                        Icons.Default.Close,
+                    SymbolIcon(
+                        MiuixIcons.Symbol.Close1,
                         contentDescription = context.getString(R.string.cancel),
                         tint = MiuixTheme.colorScheme.onBackground
                     )
@@ -788,8 +789,8 @@ fun LongPressExpenseItem(
                 CircularIconButton(
                     onClick = { handleSecondConfirm() }
                 ) {
-                    Icon(
-                        Icons.Default.Check,
+                    SymbolIcon(
+                        MiuixIcons.Symbol.Ok,
                         contentDescription = context.getString(R.string.delete),
                         tint = MiuixTheme.colorScheme.error
                     )
@@ -933,8 +934,8 @@ fun RemarkTranslateButton(
             onClick = onClick,
             modifier = modifier.size(28.dp)
         ) {
-            Icon(
-                imageVector = Icons.Default.Translate,
+            SymbolIcon(
+                symbol = MiuixIcons.Symbol.Translate,
                 contentDescription = context.getString(R.string.remark_translate_button),
                 tint = if (isActive)
                     MiuixTheme.colorScheme.primary
@@ -1158,8 +1159,8 @@ fun ExpenseTableItems(
                             onClick = { onEdit(expense) },
                             modifier = Modifier.size(36.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.Edit,
+                            SymbolIcon(
+                                symbol = MiuixIcons.Symbol.Rename,
                                 contentDescription = context.getString(R.string.edit),
                                 tint = MiuixTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)
@@ -1172,8 +1173,8 @@ fun ExpenseTableItems(
                             },
                             modifier = Modifier.size(36.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.Delete,
+                            SymbolIcon(
+                                symbol = MiuixIcons.Symbol.Delete,
                                 contentDescription = context.getString(R.string.delete),
                                 tint = MiuixTheme.colorScheme.error,
                                 modifier = Modifier.size(18.dp)
@@ -1214,8 +1215,8 @@ fun ExpenseTableItems(
                     pendingDeleteExpense = null
                 }
             ) {
-                Icon(
-                    Icons.Default.Close,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Close1,
                     contentDescription = context.getString(R.string.cancel),
                     tint = MiuixTheme.colorScheme.onBackground
                 )
@@ -1226,8 +1227,8 @@ fun ExpenseTableItems(
                     showSecondConfirm.value = true
                 }
             ) {
-                Icon(
-                    Icons.Default.Check,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Ok,
                     contentDescription = context.getString(R.string.confirm),
                     tint = MiuixTheme.colorScheme.primary
                 )
@@ -1256,8 +1257,8 @@ fun ExpenseTableItems(
                     pendingDeleteExpense = null
                 }
             ) {
-                Icon(
-                    Icons.Default.Close,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Close1,
                     contentDescription = context.getString(R.string.cancel),
                     tint = MiuixTheme.colorScheme.onBackground
                 )
@@ -1269,8 +1270,8 @@ fun ExpenseTableItems(
                     pendingDeleteExpense = null
                 }
             ) {
-                Icon(
-                    Icons.Default.Check,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Ok,
                     contentDescription = context.getString(R.string.delete),
                     tint = MiuixTheme.colorScheme.error
                 )

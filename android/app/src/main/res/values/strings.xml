@@ -14,8 +14,11 @@
     <string name="currency_follow_language">Follow language</string>
     <string name="api_key_set">Set: %s…</string>
     <string name="developer_tools">Developer Tools</string>
-    <string name="theme_settings">Theme</string>
-    <string name="features_settings">Features</string>
+    <string name="theme_settings">Personalization</string>
+    <string name="theme_settings_description">Language, currency, appearance, and budget settings</string>
+    <string name="appearance_theme_section">Theme appearance</string>
+    <string name="features_settings">AI Features</string>
+    <string name="features_settings_description">Manage the on-device AI model and related features</string>
     <string name="dynamic_color">Dynamic Color</string>
     <string name="dynamic_color_description">Use colors from your wallpaper</string>
     <string name="manual_color_selection">Manual Color Selection</string>

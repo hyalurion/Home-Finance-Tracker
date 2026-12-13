@@ -9,11 +9,12 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBalance
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Settings
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.BankCard
+import top.yukonga.miuix.kmp.icon.symbol.CollapseList
+import top.yukonga.miuix.kmp.icon.symbol.ExpandList
+import top.yukonga.miuix.kmp.icon.symbol.Settings
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,7 +33,6 @@ import com.chronie.homemoney.ui.glass.Button
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import com.chronie.homemoney.ui.glass.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
-import top.yukonga.miuix.kmp.basic.Icon
 import com.chronie.homemoney.ui.glass.IconButton
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
@@ -132,8 +132,8 @@ fun BudgetEnablePrompt(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Icon(
-                imageVector = Icons.Default.AccountBalance,
+            SymbolIcon(
+                symbol = MiuixIcons.Symbol.BankCard,
                 contentDescription = null,
                 modifier = Modifier.size(48.dp),
                 tint = MiuixTheme.colorScheme.onSecondaryContainer
@@ -632,11 +632,11 @@ private fun BudgetCardTitleRow(
         // Expand/Collapse + Settings buttons
         Row {
             IconButton(onClick = onToggleExpanded) {
-                Icon(
-                    imageVector = if (isExpanded)
-                        Icons.Default.KeyboardArrowUp
+                SymbolIcon(
+                    symbol = if (isExpanded)
+                        MiuixIcons.Symbol.CollapseList
                     else
-                        Icons.Default.KeyboardArrowDown,
+                        MiuixIcons.Symbol.ExpandList,
                     contentDescription = if (isExpanded)
                         context.getString(R.string.budget_collapse)
                     else
@@ -644,8 +644,8 @@ private fun BudgetCardTitleRow(
                 )
             }
             IconButton(onClick = onSettingsClick) {
-                Icon(
-                    imageVector = Icons.Default.Settings,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Settings,
                     contentDescription = context.getString(R.string.budget_settings)
                 )
             }

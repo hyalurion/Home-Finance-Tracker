@@ -13,8 +13,11 @@
     <string name="currency_follow_language">Theo ngôn ngữ</string>
     <string name="api_key_set">Đã cài đặt: %s</string>
     <string name="developer_tools">Công cụ nhà phát triển</string>
-    <string name="theme_settings">Cài đặt chủ đề</string>
-    <string name="features_settings">Cài đặt tính năng</string>
+    <string name="theme_settings">Cá nhân hóa</string>
+    <string name="theme_settings_description">Cài đặt ngôn ngữ, tiền tệ, giao diện và ngân sách</string>
+    <string name="appearance_theme_section">Giao diện chủ đề</string>
+    <string name="features_settings">Tính năng AI</string>
+    <string name="features_settings_description">Quản lý mô hình AI trên thiết bị và các tính năng liên quan</string>
     <string name="dynamic_color">Màu động</string>
     <string name="dynamic_color_description">Thay đổi theo màu hình nền</string>
     <string name="manual_color_selection">Chọn màu thủ công</string>

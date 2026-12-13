@@ -37,24 +37,22 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Login
-import androidx.compose.material.icons.automirrored.filled.Logout
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Restore
-import androidx.compose.material.icons.filled.RestoreFromTrash
-import androidx.compose.material.icons.filled.Sync
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.BackupData
+import top.yukonga.miuix.kmp.icon.symbol.Ai
+import top.yukonga.miuix.kmp.icon.symbol.ChevronBackward
+import top.yukonga.miuix.kmp.icon.symbol.Album2
+import top.yukonga.miuix.kmp.icon.symbol.ChevronForward
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.Delete
+import top.yukonga.miuix.kmp.icon.symbol.More
+import top.yukonga.miuix.kmp.icon.symbol.Ok
+import top.yukonga.miuix.kmp.icon.symbol.Profile
+import top.yukonga.miuix.kmp.icon.symbol.Tasks
+import top.yukonga.miuix.kmp.icon.symbol.Theme
+import top.yukonga.miuix.kmp.icon.symbol.Delete
+import top.yukonga.miuix.kmp.icon.symbol.MoreCircle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -109,7 +107,6 @@ import top.yukonga.miuix.kmp.basic.DropdownDefaults
 import top.yukonga.miuix.kmp.basic.DropdownEntry
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.HorizontalDivider
-import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Surface
@@ -122,6 +119,9 @@ import top.yukonga.miuix.kmp.preference.ArrowPreference
 import com.chronie.homemoney.ui.glass.WindowDropdownPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import com.chronie.homemoney.ui.glass.WindowDialog
+import top.yukonga.miuix.kmp.icon.symbol.AddCircle
+import top.yukonga.miuix.kmp.icon.symbol.Redo
+import top.yukonga.miuix.kmp.icon.symbol.RemoveContact
 import java.time.LocalDate
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -136,8 +136,8 @@ enum class SettingsPage : NavKey {
  * Connects to [SettingsViewModel] and renders the following sections:
  * - **Main** — profile card, theme, features, sync, and about entry points.
  * - **Account** — avatar upload, username display, logout/login.
- * - **Appearance** — language selection, dynamic color toggle, manual color picker.
- * - **Features** — on-device AI model management and monthly budget settings.
+ * - **Appearance** — language, currency, theme, and monthly budget settings.
+ * - **Features** — on-device AI model management.
  * - **Data Sync** — cloud/LAN sync status, manual trigger, data export/import.
  * - **About** — feedback link, open-source licenses, developer options, version info.
  *
@@ -422,7 +422,7 @@ private fun SettingsPaneContent(
 
         SettingsPage.FEATURES -> DecoratedSettingsPane(
             embedMode = embedMode,
-            title = context.getString(R.string.budget_settings),
+            title = context.getString(R.string.features_settings),
             onClosePane = onClosePane
         ) { paddingValues ->
             FeaturesSettingsPage(
@@ -476,8 +476,8 @@ private fun SettingsPaneContent(
                                         DropdownItem(
                                             text = context.getString(R.string.recycle_bin_restore_selected),
                                             icon = { modifier ->
-                                                Icon(
-                                                    Icons.Default.Restore,
+                                                SymbolIcon(
+                                                    symbol = MiuixIcons.Symbol.Redo,
                                                     contentDescription = null,
                                                     modifier = modifier
                                                 )
@@ -500,8 +500,8 @@ private fun SettingsPaneContent(
                                                     verticalAlignment = Alignment.CenterVertically,
                                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                                 ) {
-                                                    Icon(
-                                                        Icons.Default.Delete,
+                                                    SymbolIcon(
+                                                        symbol = MiuixIcons.Symbol.Delete,
                                                         contentDescription = null,
                                                         tint = MiuixTheme.colorScheme.error
                                                     )
@@ -525,8 +525,8 @@ private fun SettingsPaneContent(
                                 summaryColor = MiuixTheme.colorScheme.onSurfaceSecondary
                             )
                         ) {
-                            Icon(
-                                Icons.Default.MoreVert,
+                            SymbolIcon(
+                                symbol = MiuixIcons.Symbol.More,
                                 contentDescription = context.getString(R.string.common_more_functions)
                             )
                         }
@@ -538,8 +538,8 @@ private fun SettingsPaneContent(
                                         DropdownItem(
                                             text = context.getString(R.string.recycle_bin_select),
                                             icon = { modifier ->
-                                                Icon(
-                                                    Icons.Default.Checklist,
+                                                SymbolIcon(
+                                                    symbol = MiuixIcons.Symbol.Tasks,
                                                     contentDescription = null,
                                                     modifier = modifier
                                                 )
@@ -553,8 +553,8 @@ private fun SettingsPaneContent(
                                         DropdownItem(
                                             text = context.getString(R.string.recycle_bin_restore_all),
                                             icon = { modifier ->
-                                                Icon(
-                                                    Icons.Default.Restore,
+                                                SymbolIcon(
+                                                    symbol = MiuixIcons.Symbol.Redo,
                                                     contentDescription = null,
                                                     modifier = modifier
                                                 )
@@ -577,8 +577,8 @@ private fun SettingsPaneContent(
                                                     verticalAlignment = Alignment.CenterVertically,
                                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                                 ) {
-                                                    Icon(
-                                                        Icons.Default.Delete,
+                                                    SymbolIcon(
+                                                        symbol = MiuixIcons.Symbol.Delete,
                                                         contentDescription = null,
                                                         tint = MiuixTheme.colorScheme.error
                                                     )
@@ -602,8 +602,8 @@ private fun SettingsPaneContent(
                                 summaryColor = MiuixTheme.colorScheme.onSurfaceSecondary
                             )
                         ) {
-                            Icon(
-                                Icons.Default.MoreVert,
+                            SymbolIcon(
+                                symbol = MiuixIcons.Symbol.More,
                                 contentDescription = context.getString(R.string.common_more_functions)
                             )
                         }
@@ -690,8 +690,8 @@ private fun EmbeddedSettingsPane(
                         onClick = onClosePane,
                         modifier = Modifier.padding(start = 8.dp, end = 4.dp)
                     ) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                        SymbolIcon(
+                            symbol = MiuixIcons.Symbol.ChevronBackward,
                             contentDescription = stringResource(R.string.back)
                         )
                     }
@@ -816,8 +816,8 @@ private fun MainSettingsPage(
                                             color = MiuixTheme.colorScheme.primaryContainer,
                                             shape = CircleShape
                                         ) {
-                                            Icon(
-                                                Icons.Default.Person,
+                                            SymbolIcon(
+                                                symbol = MiuixIcons.Symbol.Profile,
                                                 contentDescription = null,
                                                 modifier = Modifier.padding(12.dp)
                                             )
@@ -840,7 +840,7 @@ private fun MainSettingsPage(
                                     )
                                 }
 
-                                Icon(Icons.Default.ChevronRight, contentDescription = null)
+                                SymbolIcon(symbol = MiuixIcons.Symbol.ChevronForward, contentDescription = null)
                             }
                         }
                     }
@@ -850,7 +850,7 @@ private fun MainSettingsPage(
                     item {
                         ArrowPreference(
                             title = context.getString(R.string.theme_settings),
-                            summary = context.getString(R.string.language_settings),
+                            summary = context.getString(R.string.theme_settings_description),
                             startAction = {
                                 Row {
                                     Surface(
@@ -858,8 +858,8 @@ private fun MainSettingsPage(
                                         color = MiuixTheme.colorScheme.primary.copy(alpha = 0.1f),
                                         shape = CircleShape
                                     ) {
-                                        Icon(
-                                            Icons.Default.Palette,
+                                        SymbolIcon(
+                                            symbol = MiuixIcons.Symbol.Theme,
                                             contentDescription = null,
                                             modifier = Modifier.padding(8.dp),
                                             tint = MiuixTheme.colorScheme.primary
@@ -875,7 +875,7 @@ private fun MainSettingsPage(
                     item {
                         ArrowPreference(
                             title = context.getString(R.string.features_settings),
-                            summary = context.getString(R.string.settings_ai_title) + ", " + context.getString(R.string.budget_settings),
+                            summary = context.getString(R.string.features_settings_description),
                             startAction = {
                                 Row {
                                     Surface(
@@ -883,8 +883,8 @@ private fun MainSettingsPage(
                                         color = MiuixTheme.colorScheme.primary.copy(alpha = 0.1f),
                                         shape = CircleShape
                                     ) {
-                                        Icon(
-                                            Icons.Default.AutoAwesome,
+                                        SymbolIcon(
+                                            symbol = MiuixIcons.Symbol.Ai,
                                             contentDescription = null,
                                             modifier = Modifier.padding(8.dp),
                                             tint = MiuixTheme.colorScheme.primary
@@ -908,8 +908,8 @@ private fun MainSettingsPage(
                                         color = MiuixTheme.colorScheme.primary.copy(alpha = 0.1f),
                                         shape = CircleShape
                                     ) {
-                                        Icon(
-                                            Icons.Default.Sync,
+                                        SymbolIcon(
+                                            symbol = MiuixIcons.Symbol.BackupData,
                                             contentDescription = null,
                                             modifier = Modifier.padding(8.dp),
                                             tint = MiuixTheme.colorScheme.primary
@@ -933,8 +933,8 @@ private fun MainSettingsPage(
                                         color = MiuixTheme.colorScheme.primary.copy(alpha = 0.1f),
                                         shape = CircleShape
                                     ) {
-                                        Icon(
-                                            Icons.Default.RestoreFromTrash,
+                                        SymbolIcon(
+                                            symbol = MiuixIcons.Symbol.Delete,
                                             contentDescription = null,
                                             modifier = Modifier.padding(8.dp),
                                             tint = MiuixTheme.colorScheme.primary
@@ -958,8 +958,8 @@ private fun MainSettingsPage(
                                         color = MiuixTheme.colorScheme.primary.copy(alpha = 0.1f),
                                         shape = CircleShape
                                     ) {
-                                        Icon(
-                                            Icons.Default.Info,
+                                        SymbolIcon(
+                                            symbol = MiuixIcons.Symbol.MoreCircle,
                                             contentDescription = null,
                                             modifier = Modifier.padding(8.dp),
                                             tint = MiuixTheme.colorScheme.primary
@@ -1012,8 +1012,8 @@ private fun SettingsSubPage(
                         onClick = onBack,
                         modifier = Modifier.padding(start = 8.dp, end = 4.dp)
                     ) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                        SymbolIcon(
+                            symbol = MiuixIcons.Symbol.ChevronBackward,
                             contentDescription = stringResource(R.string.back)
                         )
                     }
@@ -1127,7 +1127,7 @@ fun AppearanceSettingsPage(
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = context.getString(R.string.theme_settings),
+                text = context.getString(R.string.appearance_theme_section),
                 style = MiuixTheme.textStyles.body1,
                 modifier = Modifier.padding(bottom = 8.dp)
             )
@@ -1185,6 +1185,13 @@ fun AppearanceSettingsPage(
         }
 
         item {
+            Spacer(modifier = Modifier.height(24.dp))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(24.dp))
+            BudgetSettingsSection(context = context)
+        }
+
+        item {
             LanguageSelectorBottomSheet(
                 show = showLanguageBottomSheet,
                 currentLanguage = currentLanguage,
@@ -1234,8 +1241,6 @@ fun FeaturesSettingsPage(
             Spacer(modifier = Modifier.height(24.dp))
             // Model sources (built-in / OpenAI / Anthropic) and tool permissions.
             AiProviderSettingsSection(context = context)
-            Spacer(modifier = Modifier.height(24.dp))
-            BudgetSettingsSection(context = context)
         }
     }
 }
@@ -1535,8 +1540,8 @@ fun AISettingsSection(
             verticalAlignment = Alignment.CenterVertically
         ) {
             CircularIconButton(onClick = { showDeleteConfirmDialog = false }) {
-                Icon(
-                    Icons.Default.Close,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Close1,
                     contentDescription = context.getString(R.string.cancel),
                     tint = MiuixTheme.colorScheme.onBackground
                 )
@@ -1547,8 +1552,8 @@ fun AISettingsSection(
                     viewModel.deleteAiModel()
                 }
             ) {
-                Icon(
-                    Icons.Default.Check,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Ok,
                     contentDescription = context.getString(R.string.confirm),
                     tint = MiuixTheme.colorScheme.error
                 )
@@ -1721,8 +1726,8 @@ fun DataImportExportSection(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 CircularIconButton(onClick = { showDateRangeDialog = false }) {
-                    Icon(
-                        Icons.Default.Close,
+                    SymbolIcon(
+                        MiuixIcons.Symbol.Close1,
                         contentDescription = context.getString(R.string.cancel),
                         tint = MiuixTheme.colorScheme.onBackground
                     )
@@ -1731,8 +1736,8 @@ fun DataImportExportSection(
                     onClick = { showDateRangeDialog = false; viewModel.exportExpenses(startDate, endDate) },
                     enabled = startDate != null && endDate != null
                 ) {
-                    Icon(
-                        Icons.Default.Check,
+                    SymbolIcon(
+                        MiuixIcons.Symbol.Ok,
                         contentDescription = context.getString(R.string.export_data),
                         tint = MiuixTheme.colorScheme.primary
                     )
@@ -1902,8 +1907,8 @@ fun ServerConfigDialog(
                             onDismiss()
                         }
                     ) {
-                        Icon(
-                            Icons.Default.Close,
+                        SymbolIcon(
+                            MiuixIcons.Symbol.Close1,
                             contentDescription = context.getString(R.string.cancel),
                             tint = MiuixTheme.colorScheme.onBackground
                         )
@@ -1920,8 +1925,8 @@ fun ServerConfigDialog(
                         },
                         enabled = input.isNotBlank()
                     ) {
-                        Icon(
-                            Icons.Default.Check,
+                        SymbolIcon(
+                            MiuixIcons.Symbol.Ok,
                             contentDescription = context.getString(R.string.save),
                             tint = MiuixTheme.colorScheme.primary
                         )
@@ -2050,7 +2055,12 @@ fun AccountSection(
                         AsyncImage(model = avatar, contentDescription = null, modifier = Modifier.size(120.dp).clip(CircleShape), contentScale = ContentScale.Crop)
                     } else {
                         Surface(modifier = Modifier.size(120.dp), color = MiuixTheme.colorScheme.primaryContainer, shape = CircleShape) {
-                            Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(48.dp), tint = MiuixTheme.colorScheme.onPrimaryContainer)
+                            SymbolIcon(
+                                symbol = MiuixIcons.Symbol.Album2,
+                                contentDescription = null,
+                                modifier = Modifier.size(48.dp),
+                                tint = MiuixTheme.colorScheme.onPrimaryContainer
+                            )
                         }
                     }
                 }
@@ -2060,13 +2070,21 @@ fun AccountSection(
             Spacer(modifier = Modifier.height(20.dp))
             if (currentUsername != null) {
                 Button(onClick = { showLogoutDialog = true }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(color = MiuixTheme.colorScheme.errorContainer, contentColor = MiuixTheme.colorScheme.onErrorContainer)) {
-                    Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
+                    SymbolIcon(
+                        symbol = MiuixIcons.Symbol.RemoveContact,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(context.getString(R.string.auth_logout_button))
                 }
             } else {
                 Button(onClick = { viewModel.clearSkippedLogin(); onRequireLogin() }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColorsPrimary()) {
-                    Icon(Icons.AutoMirrored.Filled.Login, contentDescription = null, modifier = Modifier.size(18.dp))
+                    SymbolIcon(
+                        symbol = MiuixIcons.Symbol.AddCircle,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(context.getString(R.string.auth_login_button))
                 }
@@ -2086,15 +2104,15 @@ fun AccountSection(
             verticalAlignment = Alignment.CenterVertically
         ) {
             CircularIconButton(onClick = { showLogoutDialog = false }) {
-                Icon(
-                    Icons.Default.Close,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Close1,
                     contentDescription = context.getString(R.string.cancel),
                     tint = MiuixTheme.colorScheme.onBackground
                 )
             }
             CircularIconButton(onClick = { viewModel.logout(); showLogoutDialog = false }) {
-                Icon(
-                    Icons.Default.Check,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Ok,
                     contentDescription = context.getString(R.string.confirm),
                     tint = MiuixTheme.colorScheme.error
                 )

@@ -2,11 +2,12 @@ package com.chronie.homemoney.ui.budget
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Remove
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Add
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.Ok
+import top.yukonga.miuix.kmp.icon.symbol.SubtractSetCircleBottom
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,11 +17,14 @@ import com.chronie.homemoney.R
 import com.chronie.homemoney.domain.model.Budget
 import com.chronie.homemoney.ui.components.ExpressiveSwitch
 import com.chronie.homemoney.ui.components.CircularIconButton
-import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
-import com.chronie.homemoney.ui.glass.TextField
 import top.yukonga.miuix.kmp.theme.MiuixTheme
+import com.chronie.homemoney.ui.glass.TextField
 import com.chronie.homemoney.ui.glass.WindowDialog
+import java.math.BigDecimal
+
+private fun formatBudgetNumber(value: Double): String =
+    BigDecimal.valueOf(value).stripTrailingZeros().toPlainString()
 
 /**
  * Budget Settings Dialog
@@ -34,10 +38,10 @@ fun BudgetSettingsDialog(
     onSave: (monthlyLimit: Double, warningThreshold: Double, isEnabled: Boolean) -> Unit
 ) {
     var monthlyLimit by remember(show, currentBudget) { 
-        mutableStateOf(currentBudget?.monthlyLimit?.toString() ?: "")
+        mutableStateOf(formatBudgetNumber(currentBudget?.monthlyLimit ?: 0.0))
     }
     var warningThreshold by remember(show, currentBudget) { 
-        mutableStateOf(((currentBudget?.warningThreshold ?: 0.8) * 100).toString())
+        mutableStateOf(formatBudgetNumber((currentBudget?.warningThreshold ?: 0.8) * 100))
     }
     var isEnabled by remember(show, currentBudget) { 
         mutableStateOf(currentBudget?.isEnabled ?: false)
@@ -76,15 +80,22 @@ fun BudgetSettingsDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    Text(
+                        text = context.getString(R.string.budget_monthly_limit),
+                        style = MiuixTheme.textStyles.body1,
+                        modifier = Modifier.weight(1f)
+                    )
                     CircularIconButton(
                         onClick = {
                             val current = monthlyLimit.toDoubleOrNull() ?: 0.0
-                            monthlyLimit = (current - 1000.0).coerceAtLeast(0.0).toString()
+                            monthlyLimit = formatBudgetNumber(
+                                (current - 1000.0).coerceAtLeast(0.0)
+                            )
                             showError = false
                         },
                         enabled = isEnabled
                     ) {
-                        Icon(Icons.Default.Remove, contentDescription = null)
+                        SymbolIcon(MiuixIcons.Symbol.SubtractSetCircleBottom, contentDescription = null)
                     }
                     TextField(
                         value = monthlyLimit,
@@ -92,22 +103,20 @@ fun BudgetSettingsDialog(
                             monthlyLimit = it
                             showError = false
                         },
-                        label = context.getString(R.string.budget_monthly_limit),
-                        useLabelAsPlaceholder = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         singleLine = true,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.width(96.dp),
                         enabled = isEnabled
                     )
                     CircularIconButton(
                         onClick = {
                             val current = monthlyLimit.toDoubleOrNull() ?: 0.0
-                            monthlyLimit = (current + 1000.0).toString()
+                            monthlyLimit = formatBudgetNumber(current + 1000.0)
                             showError = false
                         },
                         enabled = isEnabled
                     ) {
-                        Icon(Icons.Default.Add, contentDescription = null)
+                        SymbolIcon(MiuixIcons.Symbol.Add, contentDescription = null)
                     }
                 }
                 
@@ -117,15 +126,22 @@ fun BudgetSettingsDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    Text(
+                        text = context.getString(R.string.budget_warning_threshold),
+                        style = MiuixTheme.textStyles.body1,
+                        modifier = Modifier.weight(1f)
+                    )
                     CircularIconButton(
                         onClick = {
                             val current = warningThreshold.toDoubleOrNull() ?: 80.0
-                            warningThreshold = (current - 10.0).coerceAtLeast(0.0).toString()
+                            warningThreshold = formatBudgetNumber(
+                                (current - 10.0).coerceAtLeast(0.0)
+                            )
                             showError = false
                         },
                         enabled = isEnabled
                     ) {
-                        Icon(Icons.Default.Remove, contentDescription = null)
+                        SymbolIcon(MiuixIcons.Symbol.SubtractSetCircleBottom, contentDescription = null)
                     }
                     TextField(
                         value = warningThreshold,
@@ -133,22 +149,22 @@ fun BudgetSettingsDialog(
                             warningThreshold = it
                             showError = false
                         },
-                        label = context.getString(R.string.budget_warning_threshold),
-                        useLabelAsPlaceholder = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.width(96.dp),
                         enabled = isEnabled
                     )
                     CircularIconButton(
                         onClick = {
                             val current = warningThreshold.toDoubleOrNull() ?: 80.0
-                            warningThreshold = (current + 10.0).coerceAtMost(100.0).toString()
+                            warningThreshold = formatBudgetNumber(
+                                (current + 10.0).coerceAtMost(100.0)
+                            )
                             showError = false
                         },
                         enabled = isEnabled
                     ) {
-                        Icon(Icons.Default.Add, contentDescription = null)
+                        SymbolIcon(MiuixIcons.Symbol.Add, contentDescription = null)
                     }
                 }
 
@@ -175,8 +191,8 @@ fun BudgetSettingsDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     CircularIconButton(onClick = onDismiss) {
-                        Icon(
-                            Icons.Default.Close,
+                        SymbolIcon(
+                            MiuixIcons.Symbol.Close1,
                             contentDescription = context.getString(R.string.common_cancel),
                             tint = MiuixTheme.colorScheme.onBackground
                         )
@@ -206,8 +222,8 @@ fun BudgetSettingsDialog(
                             }
                         }
                     ) {
-                        Icon(
-                            Icons.Default.Check,
+                        SymbolIcon(
+                            MiuixIcons.Symbol.Ok,
                             contentDescription = context.getString(R.string.common_save),
                             tint = MiuixTheme.colorScheme.primary
                         )

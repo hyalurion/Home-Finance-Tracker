@@ -16,11 +16,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Search
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.ChevronBackward
+import top.yukonga.miuix.kmp.icon.symbol.Clear
+import top.yukonga.miuix.kmp.icon.symbol.Ok
+import top.yukonga.miuix.kmp.icon.symbol.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -40,7 +41,6 @@ import com.chronie.homemoney.ui.components.CircularIconButton
 import com.chronie.homemoney.ui.components.ExpressiveLoadingIndicator
 import com.chronie.homemoney.ui.components.MiuixDatePickerSheet
 import com.chronie.homemoney.ui.scroll.RegisterScrollToTop
-import top.yukonga.miuix.kmp.basic.Icon
 import com.chronie.homemoney.ui.glass.IconButton
 import top.yukonga.miuix.kmp.basic.Scaffold
 import com.chronie.homemoney.ui.glass.SmallTopAppBar
@@ -88,7 +88,7 @@ fun AddExpenseScreen(
                     context.getString(R.string.add_expense_title),
                 navigationIcon = {
                     CircularIconButton(onClick = onNavigateBack, modifier = Modifier.padding(start = 8.dp, end = 4.dp)) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = context.getString(R.string.back))
+                        SymbolIcon(MiuixIcons.Symbol.ChevronBackward, contentDescription = context.getString(R.string.back))
                     }
                 },
                 actions = {
@@ -109,7 +109,7 @@ fun AddExpenseScreen(
                         if (uiState.isSaving) {
                             ExpressiveLoadingIndicator(containerVisible = false)
                         } else {
-                            Icon(Icons.Default.Check, contentDescription = context.getString(R.string.save))
+                            SymbolIcon(MiuixIcons.Symbol.Ok, contentDescription = context.getString(R.string.save))
                         }
                     }
                 },
@@ -247,8 +247,8 @@ fun ExpenseTypeDropdown(
                         MiuixTheme.colorScheme.onSurfaceSecondary
                     }
                 )
-                Icon(
-                    Icons.Default.Search,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Search,
                     contentDescription = null,
                     tint = MiuixTheme.colorScheme.onSurfaceSecondary
                 )
@@ -293,7 +293,7 @@ fun ExpenseTypeDropdown(
                     trailingIcon = {
                         if (searchQuery.isNotEmpty()) {
                             IconButton(onClick = { searchQuery = "" }) {
-                                Icon(Icons.Default.Clear, contentDescription = context.getString(R.string.clear))
+                                SymbolIcon(MiuixIcons.Symbol.Clear, contentDescription = context.getString(R.string.clear))
                             }
                         }
                     },
@@ -303,8 +303,8 @@ fun ExpenseTypeDropdown(
                 IconButton(
                     onClick = { /* Search is already filtering in real-time */ }
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Search,
+                    SymbolIcon(
+                        symbol = MiuixIcons.Symbol.Search,
                         contentDescription = context.getString(R.string.common_search),
                         tint = MiuixTheme.colorScheme.primary
                     )

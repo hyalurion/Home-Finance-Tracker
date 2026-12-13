@@ -24,20 +24,21 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Devices
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.PhoneAndroid
-import androidx.compose.material.icons.filled.Sync
-import androidx.compose.material.icons.filled.Wifi
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Router
-import androidx.compose.material.icons.outlined.SearchOff
-import androidx.compose.material.icons.outlined.WifiTethering
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.AccountsSync
+import top.yukonga.miuix.kmp.icon.symbol.ChevronBackward
+import top.yukonga.miuix.kmp.icon.symbol.ChevronForward
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.MyDevice
+import top.yukonga.miuix.kmp.icon.symbol.Ok
+import top.yukonga.miuix.kmp.icon.symbol.PhoneIcon
+import top.yukonga.miuix.kmp.icon.symbol.Rename
+import top.yukonga.miuix.kmp.icon.symbol.Router
+import top.yukonga.miuix.kmp.icon.symbol.Search
+import top.yukonga.miuix.kmp.icon.symbol.UsageHelp
+import top.yukonga.miuix.kmp.icon.symbol.Wlan
+import top.yukonga.miuix.kmp.icon.symbol.WlanTechnicalStandard
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -71,7 +72,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.chronie.homemoney.ui.glass.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
-import top.yukonga.miuix.kmp.basic.Icon
 import com.chronie.homemoney.ui.glass.IconButton
 import top.yukonga.miuix.kmp.basic.Scaffold
 import com.chronie.homemoney.ui.glass.SmallTopAppBar
@@ -125,8 +125,8 @@ fun LanSyncScreen(
                         onClick = onNavigateBack,
                         modifier = Modifier.padding(start = 8.dp, end = 4.dp)
                     ) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                        SymbolIcon(
+                            symbol = MiuixIcons.Symbol.ChevronBackward,
                             contentDescription = context.getString(R.string.back)
                         )
                     }
@@ -159,7 +159,7 @@ fun LanSyncScreen(
             
             // Search Nearby Devices Button
             SyncActionCard(
-                icon = Icons.Outlined.WifiTethering,
+                symbol = MiuixIcons.Symbol.WlanTechnicalStandard,
                 title = context.getString(R.string.search_nearby_devices),
                 subtitle = context.getString(R.string.search_nearby_devices_desc),
                 onClick = { showDeviceSearchDialog = true },
@@ -170,7 +170,7 @@ fun LanSyncScreen(
             
             // Wait for Connection Prompt
             SyncActionCard(
-                icon = Icons.Outlined.Router,
+                symbol = MiuixIcons.Symbol.Router,
                 title = context.getString(R.string.wait_for_connection),
                 subtitle = context.getString(R.string.wait_for_connection_desc),
                 onClick = { /* Auto handle */ },
@@ -304,8 +304,8 @@ fun LocalDeviceCard(
                             ),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.PhoneAndroid,
+                        SymbolIcon(
+                            symbol = MiuixIcons.Symbol.PhoneIcon,
                             contentDescription = null,
                             tint = Color.White,
                             modifier = Modifier.size(32.dp)
@@ -330,8 +330,8 @@ fun LocalDeviceCard(
                     
                     // Edit Button
                     IconButton(onClick = onEditName) {
-                        Icon(
-                            imageVector = Icons.Default.Edit,
+                        SymbolIcon(
+                            symbol = MiuixIcons.Symbol.Rename,
                             contentDescription = null,
                             tint = Color.White
                         )
@@ -369,7 +369,7 @@ fun LocalDeviceCard(
  */
 @Composable
 fun SyncActionCard(
-    icon: ImageVector,
+    symbol: top.yukonga.miuix.kmp.symbol.VariableSymbol,
     title: String,
     subtitle: String,
     onClick: () -> Unit,
@@ -416,8 +416,8 @@ fun SyncActionCard(
                 if (isLoading) {
                     ExpressiveLoadingIndicator(containerVisible = false)
                 } else {
-                    Icon(
-                        imageVector = icon,
+                    SymbolIcon(
+                        symbol = symbol,
                         contentDescription = null,
                         tint = if (enabled)
                             MiuixTheme.colorScheme.primary
@@ -447,8 +447,8 @@ fun SyncActionCard(
             }
             
             if (enabled && !isLoading) {
-                Icon(
-                    imageVector = Icons.Default.ChevronRight,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.ChevronForward,
                     contentDescription = null,
                     tint = MiuixTheme.colorScheme.onSurfaceSecondary
                 )
@@ -475,8 +475,8 @@ fun SyncInfoCard(context: Context) {
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = Icons.Outlined.Info,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.UsageHelp,
                     contentDescription = null,
                     tint = MiuixTheme.colorScheme.onSecondaryContainer
                 )
@@ -536,8 +536,8 @@ fun DeviceNameEditDialog(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 CircularIconButton(onClick = onDismiss) {
-                    Icon(
-                        Icons.Default.Close,
+                    SymbolIcon(
+                        MiuixIcons.Symbol.Close1,
                         contentDescription = context.getString(R.string.cancel),
                         tint = MiuixTheme.colorScheme.onBackground
                     )
@@ -546,8 +546,8 @@ fun DeviceNameEditDialog(
                     onClick = { onConfirm(name) },
                     enabled = name.isNotBlank()
                 ) {
-                    Icon(
-                        Icons.Default.Check,
+                    SymbolIcon(
+                        MiuixIcons.Symbol.Ok,
                         contentDescription = context.getString(R.string.save),
                         tint = MiuixTheme.colorScheme.primary
                     )
@@ -687,8 +687,8 @@ fun DeviceSearchDialog(
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.SearchOff,
+                                SymbolIcon(
+                                    symbol = MiuixIcons.Symbol.Search,
                                     contentDescription = null,
                                     modifier = Modifier.size(48.dp),
                                     tint = MiuixTheme.colorScheme.onSurfaceSecondary
@@ -764,8 +764,8 @@ fun DeviceListItem(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(
-                    imageVector = Icons.Default.Devices,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.MyDevice,
                     contentDescription = null,
                     tint = MiuixTheme.colorScheme.primary,
                     modifier = Modifier.size(24.dp)
@@ -791,8 +791,8 @@ fun DeviceListItem(
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = Icons.Default.Wifi,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Wlan,
                     contentDescription = null,
                     tint = when {
                         device.signalStrength >= 70 -> Color(0xFF4CAF50)
@@ -838,8 +838,8 @@ fun SyncProgressBottomSheet(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(
-                    imageVector = Icons.Default.Sync,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.AccountsSync,
                     contentDescription = null,
                     modifier = Modifier.size(32.dp),
                     tint = MiuixTheme.colorScheme.primary
@@ -916,8 +916,8 @@ fun SyncRequestDialog(
                         ),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Devices,
+                    SymbolIcon(
+                        symbol = MiuixIcons.Symbol.MyDevice,
                         contentDescription = null,
                         modifier = Modifier.size(32.dp),
                         tint = MiuixTheme.colorScheme.primary
@@ -960,15 +960,15 @@ fun SyncRequestDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     CircularIconButton(onClick = onReject) {
-                        Icon(
-                            Icons.Default.Close,
+                        SymbolIcon(
+                            MiuixIcons.Symbol.Close1,
                             contentDescription = context.getString(R.string.reject),
                             tint = MiuixTheme.colorScheme.onBackground
                         )
                     }
                     CircularIconButton(onClick = onAccept) {
-                        Icon(
-                            Icons.Default.Check,
+                        SymbolIcon(
+                            MiuixIcons.Symbol.Ok,
                             contentDescription = context.getString(R.string.accept),
                             tint = MiuixTheme.colorScheme.primary
                         )
@@ -1018,8 +1018,8 @@ fun IncomingSyncRequestDialog(
                         ),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Sync,
+                    SymbolIcon(
+                        symbol = MiuixIcons.Symbol.AccountsSync,
                         contentDescription = null,
                         modifier = Modifier.size(32.dp),
                         tint = MiuixTheme.colorScheme.primary
@@ -1062,15 +1062,15 @@ fun IncomingSyncRequestDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     CircularIconButton(onClick = onReject) {
-                        Icon(
-                            Icons.Default.Close,
+                        SymbolIcon(
+                            MiuixIcons.Symbol.Close1,
                             contentDescription = context.getString(R.string.reject),
                             tint = MiuixTheme.colorScheme.onBackground
                         )
                     }
                     CircularIconButton(onClick = onAccept) {
-                        Icon(
-                            Icons.Default.Check,
+                        SymbolIcon(
+                            MiuixIcons.Symbol.Ok,
                             contentDescription = context.getString(R.string.accept),
                             tint = MiuixTheme.colorScheme.primary
                         )

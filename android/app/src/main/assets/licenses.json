@@ -12,12 +12,6 @@
     "fullName": "androidx.appcompat:appcompat"
   },
   {
-    "group": "androidx.compose.material",
-    "name": "material-icons-extended",
-    "version": "1.7.8",
-    "fullName": "androidx.compose.material:material-icons-extended"
-  },
-  {
     "group": "androidx.compose.ui",
     "name": "ui",
     "version": "1.13.1",
@@ -174,12 +168,6 @@
     "fullName": "com.github.Kyant0:m3color"
   },
   {
-    "group": "com.google.android.material",
-    "name": "material",
-    "version": "1.14.0",
-    "fullName": "com.google.android.material:material"
-  },
-  {
     "group": "com.google.dagger",
     "name": "hilt-android",
     "version": "2.61",
@@ -314,37 +302,37 @@
   {
     "group": "top.yukonga.miuix.kmp",
     "name": "miuix-blur-android",
-    "version": "0.9.5-rc05",
+    "version": "0.9.5-rc06",
     "fullName": "top.yukonga.miuix.kmp:miuix-blur-android"
   },
   {
     "group": "top.yukonga.miuix.kmp",
     "name": "miuix-glass-android",
-    "version": "0.9.5-rc05",
+    "version": "0.9.5-rc06",
     "fullName": "top.yukonga.miuix.kmp:miuix-glass-android"
   },
   {
     "group": "top.yukonga.miuix.kmp",
     "name": "miuix-icons-symbol-android",
-    "version": "0.9.5-rc05",
+    "version": "0.9.5-rc06",
     "fullName": "top.yukonga.miuix.kmp:miuix-icons-symbol-android"
   },
   {
     "group": "top.yukonga.miuix.kmp",
     "name": "miuix-material-android",
-    "version": "0.9.5-rc05",
+    "version": "0.9.5-rc06",
     "fullName": "top.yukonga.miuix.kmp:miuix-material-android"
   },
   {
     "group": "top.yukonga.miuix.kmp",
     "name": "miuix-preference-android",
-    "version": "0.9.5-rc05",
+    "version": "0.9.5-rc06",
     "fullName": "top.yukonga.miuix.kmp:miuix-preference-android"
   },
   {
     "group": "top.yukonga.miuix.kmp",
     "name": "miuix-ui-android",
-    "version": "0.9.5-rc05",
+    "version": "0.9.5-rc06",
     "fullName": "top.yukonga.miuix.kmp:miuix-ui-android"
   }
 ]

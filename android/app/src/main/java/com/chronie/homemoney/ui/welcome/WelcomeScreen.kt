@@ -3,9 +3,10 @@ package com.chronie.homemoney.ui.welcome
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.Ok
 import androidx.compose.runtime.*
 import com.chronie.homemoney.ui.permissions.rememberLocalNetworkPermissionRequester
 import androidx.compose.ui.Alignment
@@ -19,7 +20,6 @@ import com.chronie.homemoney.ui.components.ExpressiveLoadingIndicator
 import kotlin.time.Duration.Companion.milliseconds
 import com.chronie.homemoney.ui.glass.Button
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
-import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import com.chronie.homemoney.ui.glass.TextButton
 import com.chronie.homemoney.ui.glass.TextField
@@ -408,8 +408,8 @@ private fun WelcomeServerConfigDialog(
                             onDismiss()
                         }
                     ) {
-                        Icon(
-                            Icons.Default.Close,
+                        SymbolIcon(
+                            MiuixIcons.Symbol.Close1,
                             contentDescription = context.getString(android.R.string.cancel),
                             tint = MiuixTheme.colorScheme.onBackground
                         )
@@ -426,8 +426,8 @@ private fun WelcomeServerConfigDialog(
                         },
                         enabled = input.isNotBlank()
                     ) {
-                        Icon(
-                            Icons.Default.Check,
+                        SymbolIcon(
+                            MiuixIcons.Symbol.Ok,
                             contentDescription = context.getString(android.R.string.ok),
                             tint = MiuixTheme.colorScheme.primary
                         )

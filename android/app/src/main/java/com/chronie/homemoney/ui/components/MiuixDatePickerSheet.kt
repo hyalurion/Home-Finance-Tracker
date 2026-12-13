@@ -6,9 +6,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.Ok
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -18,7 +18,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.chronie.homemoney.R
-import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.NumberPicker
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import com.chronie.homemoney.ui.glass.WindowBottomSheet
@@ -66,8 +65,8 @@ fun MiuixDatePickerSheet(
         title = title,
         startAction = {
             CircularIconButton(onClick = onDismiss) {
-                Icon(
-                    Icons.Default.Close,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Close1,
                     contentDescription = context.getString(R.string.cancel),
                     tint = MiuixTheme.colorScheme.onBackground
                 )
@@ -80,8 +79,8 @@ fun MiuixDatePickerSheet(
                     onDismiss()
                 }
             ) {
-                Icon(
-                    Icons.Default.Check,
+                SymbolIcon(
+                    MiuixIcons.Symbol.Ok,
                     contentDescription = context.getString(R.string.confirm),
                     tint = MiuixTheme.colorScheme.primary
                 )

@@ -21,24 +21,25 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
-import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.AttachFile
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.SmartToy
-import androidx.compose.material.icons.filled.Stop
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Add
+import top.yukonga.miuix.kmp.icon.symbol.Ai
+import top.yukonga.miuix.kmp.icon.symbol.CallOutMenu
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.CollapseList
+import top.yukonga.miuix.kmp.icon.symbol.ExpandList
+import top.yukonga.miuix.kmp.icon.symbol.Link
+import top.yukonga.miuix.kmp.icon.symbol.Lock
+import top.yukonga.miuix.kmp.icon.symbol.Ok
+import top.yukonga.miuix.kmp.icon.symbol.Paste
+import top.yukonga.miuix.kmp.icon.symbol.Pause
+import top.yukonga.miuix.kmp.icon.symbol.Ppt
+import top.yukonga.miuix.kmp.icon.symbol.Recent
+import top.yukonga.miuix.kmp.icon.symbol.Rename
+import top.yukonga.miuix.kmp.icon.symbol.Repair1
+import top.yukonga.miuix.kmp.icon.symbol.Send
+import top.yukonga.miuix.kmp.icon.symbol.SuperXiaoai
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -66,7 +67,6 @@ import com.chronie.homemoney.domain.model.chat.ToolCallStatus
 import com.chronie.homemoney.ui.components.ExpressiveLoadingIndicator
 import com.chronie.homemoney.ui.glass.Button
 import com.chronie.homemoney.ui.glass.DropdownImpl
-import top.yukonga.miuix.kmp.basic.Icon
 import com.chronie.homemoney.ui.glass.IconButton
 import top.yukonga.miuix.kmp.basic.ListPopupColumn
 import top.yukonga.miuix.kmp.basic.Surface
@@ -108,8 +108,8 @@ fun ChatProviderBar(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = Icons.Default.AutoAwesome,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Ai,
                     contentDescription = null,
                     tint = MiuixTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.size(15.dp)
@@ -123,16 +123,16 @@ fun ChatProviderBar(
                     modifier = Modifier.weight(1f)
                 )
                 if (!queryAuthorized) {
-                    Icon(
-                        imageVector = Icons.Default.Lock,
+                    SymbolIcon(
+                        symbol = MiuixIcons.Symbol.Lock,
                         contentDescription = null,
                         tint = MiuixTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.65f),
                         modifier = Modifier.size(13.dp)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                 }
-                Icon(
-                    imageVector = Icons.Default.ArrowDropDown,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.CallOutMenu,
                     contentDescription = null,
                     tint = MiuixTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f),
                     modifier = Modifier.size(16.dp)
@@ -141,15 +141,15 @@ fun ChatProviderBar(
         }
         Spacer(modifier = Modifier.width(4.dp))
         IconButton(onClick = onNewChat) {
-            Icon(
-                imageVector = Icons.Default.Add,
+            SymbolIcon(
+                symbol = MiuixIcons.Symbol.Add,
                 contentDescription = stringResource(R.string.chat_new_conversation),
                 tint = MiuixTheme.colorScheme.onBackground
             )
         }
         IconButton(onClick = onHistory) {
-            Icon(
-                imageVector = Icons.Default.History,
+            SymbolIcon(
+                symbol = MiuixIcons.Symbol.Recent,
                 contentDescription = stringResource(R.string.chat_history),
                 tint = MiuixTheme.colorScheme.onBackground
             )
@@ -218,8 +218,8 @@ fun ChatMessageItem(
                         .padding(top = 2.dp, end = 8.dp)
                         .size(28.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.SmartToy,
+                    SymbolIcon(
+                        symbol = MiuixIcons.Symbol.SuperXiaoai,
                         contentDescription = null,
                         tint = MiuixTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier
@@ -351,8 +351,8 @@ fun ChatMessageItem(
                 onClick = { onCopy(message) },
                 modifier = Modifier.size(24.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Default.ContentCopy,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Paste,
                     contentDescription = copyLabel,
                     tint = subtleColor,
                     modifier = Modifier.size(13.dp)
@@ -363,8 +363,8 @@ fun ChatMessageItem(
                     onClick = { onEdit(message) },
                     modifier = Modifier.size(24.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Edit,
+                    SymbolIcon(
+                        symbol = MiuixIcons.Symbol.Rename,
                         contentDescription = editLabel,
                         tint = subtleColor,
                         modifier = Modifier.size(13.dp)
@@ -412,8 +412,8 @@ private fun ReasoningBlock(
                 .clickable { expanded = !expanded },
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                imageVector = Icons.Default.AutoAwesome,
+            SymbolIcon(
+                symbol = MiuixIcons.Symbol.Ai,
                 contentDescription = null,
                 tint = reasoningColor,
                 modifier = Modifier.size(14.dp)
@@ -425,11 +425,11 @@ private fun ReasoningBlock(
                 color = reasoningColor,
                 modifier = Modifier.weight(1f)
             )
-            Icon(
-                imageVector = if (showContent) {
-                    Icons.Default.ExpandLess
+            SymbolIcon(
+                symbol = if (showContent) {
+                    MiuixIcons.Symbol.CollapseList
                 } else {
-                    Icons.Default.ExpandMore
+                    MiuixIcons.Symbol.ExpandList
                 },
                 contentDescription = stringResource(
                     if (showContent) {
@@ -503,8 +503,8 @@ fun AttachmentRow(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.InsertDriveFile,
+                        SymbolIcon(
+                            symbol = MiuixIcons.Symbol.Ppt,
                             contentDescription = null,
                             tint = MiuixTheme.colorScheme.onSurfaceSecondary,
                             modifier = Modifier.size(20.dp)
@@ -523,8 +523,8 @@ fun AttachmentRow(
                             .align(Alignment.TopEnd)
                             .size(24.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.Close,
+                        SymbolIcon(
+                            symbol = MiuixIcons.Symbol.Close1,
                             contentDescription = stringResource(R.string.chat_remove_attachment),
                             tint = MiuixTheme.colorScheme.error,
                             modifier = Modifier.size(14.dp)
@@ -563,8 +563,8 @@ fun ToolCallCard(
                     .clickable { expanded = !expanded },
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = Icons.Default.Build,
+                SymbolIcon(
+                    symbol = MiuixIcons.Symbol.Repair1,
                     contentDescription = null,
                     tint = MiuixTheme.colorScheme.primary,
                     modifier = Modifier.size(16.dp)
@@ -589,8 +589,8 @@ fun ToolCallCard(
                     style = MiuixTheme.textStyles.footnote2,
                     color = statusColor
                 )
-                Icon(
-                    imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                SymbolIcon(
+                    symbol = if (expanded) MiuixIcons.Symbol.CollapseList else MiuixIcons.Symbol.ExpandList,
                     contentDescription = null,
                     tint = MiuixTheme.colorScheme.onSurfaceSecondary,
                     modifier = Modifier.size(18.dp)
@@ -628,8 +628,8 @@ fun ToolCallCard(
                     onClick = onConfirm,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Check,
+                    SymbolIcon(
+                        symbol = MiuixIcons.Symbol.Ok,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp)
                     )
@@ -673,8 +673,8 @@ fun ChatComposer(
                     verticalAlignment = Alignment.Bottom
                 ) {
                     IconButton(onClick = onAttach) {
-                        Icon(
-                            imageVector = Icons.Default.AttachFile,
+                        SymbolIcon(
+                            symbol = MiuixIcons.Symbol.Link,
                             contentDescription = stringResource(R.string.chat_attach),
                             tint = MiuixTheme.colorScheme.onSurfaceSecondary
                         )
@@ -702,11 +702,11 @@ fun ChatComposer(
                             .clip(CircleShape)
                             .clickable(onClick = if (isGenerating) onStop else onSend)
                     ) {
-                        Icon(
-                            imageVector = if (isGenerating) {
-                                Icons.Default.Stop
+                        SymbolIcon(
+                            symbol = if (isGenerating) {
+                                MiuixIcons.Symbol.Pause
                             } else {
-                                Icons.AutoMirrored.Filled.Send
+                                MiuixIcons.Symbol.Send
                             },
                             contentDescription = stringResource(
                                 if (isGenerating) R.string.chat_stop else R.string.chat_send
@@ -732,8 +732,8 @@ fun ChatEmptyHint(modifier: Modifier = Modifier) {
             .padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(
-            imageVector = Icons.Default.AutoAwesome,
+        SymbolIcon(
+            symbol = MiuixIcons.Symbol.Ai,
             contentDescription = null,
             tint = MiuixTheme.colorScheme.primary,
             modifier = Modifier.size(40.dp)

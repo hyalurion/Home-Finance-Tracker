@@ -15,17 +15,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.chronie.homemoney.R
+import com.chronie.homemoney.ui.components.SymbolIcon
 import com.chronie.homemoney.ui.expense.ExpenseListScreen
 import com.chronie.homemoney.ui.settings.SettingsScreen
-import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.blur.layerBackdrop
 import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.DigitalStatistics
+import top.yukonga.miuix.kmp.icon.symbol.Desktop
+import top.yukonga.miuix.kmp.icon.symbol.Settings
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.InsertChart
-import androidx.compose.material.icons.filled.Settings
 
 /**
  * The main tabbed screen of the app, hosting the three primary sections:
@@ -140,8 +140,8 @@ fun MainScreen(
                 )
             ) {
                 FloatingBottomBarItem(onClick = { onTabChange(0) }) {
-                    Icon(
-                        imageVector = Icons.Default.Home,
+                    SymbolIcon(
+                        symbol = MiuixIcons.Symbol.Desktop,
                         contentDescription = null,
                         modifier = Modifier.size(24.dp)
                     )
@@ -152,8 +152,8 @@ fun MainScreen(
                     )
                 }
                 FloatingBottomBarItem(onClick = { onTabChange(1) }) {
-                    Icon(
-                        imageVector = Icons.Default.InsertChart,
+                    SymbolIcon(
+                        symbol = MiuixIcons.Symbol.DigitalStatistics,
                         contentDescription = null,
                         modifier = Modifier.size(24.dp)
                     )
@@ -164,8 +164,8 @@ fun MainScreen(
                     )
                 }
                 FloatingBottomBarItem(onClick = { onTabChange(2) }) {
-                    Icon(
-                        imageVector = Icons.Default.Settings,
+                    SymbolIcon(
+                        symbol = MiuixIcons.Symbol.Settings,
                         contentDescription = null,
                         modifier = Modifier.size(24.dp)
                     )

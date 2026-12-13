@@ -29,10 +29,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Restore
-import androidx.compose.material.icons.filled.RestoreFromTrash
+import com.chronie.homemoney.ui.components.SymbolIcon
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Delete
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -52,12 +51,12 @@ import com.chronie.homemoney.ui.components.CircularIconButton
 import com.chronie.homemoney.ui.expense.formatDateByLocale
 import com.chronie.homemoney.ui.scroll.RegisterScrollToTop
 import top.yukonga.miuix.kmp.basic.Checkbox
-import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
 import com.chronie.homemoney.ui.glass.TextButton
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import com.chronie.homemoney.ui.glass.WindowDialog
+import top.yukonga.miuix.kmp.icon.symbol.Redo
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -341,16 +340,16 @@ private fun RecycleBinItem(
                     ) {
                         Row {
                             CircularIconButton(onClick = onRestore) {
-                                Icon(
-                                    Icons.Default.Restore,
+                                SymbolIcon(
+                                    MiuixIcons.Symbol.Redo,
                                     contentDescription = context.getString(R.string.recycle_bin_restore),
                                     tint = MiuixTheme.colorScheme.primary
                                 )
                             }
                             Spacer(modifier = Modifier.width(8.dp))
                             CircularIconButton(onClick = onDelete) {
-                                Icon(
-                                    Icons.Default.Delete,
+                                SymbolIcon(
+                                    MiuixIcons.Symbol.Delete,
                                     contentDescription = context.getString(R.string.delete),
                                     tint = MiuixTheme.colorScheme.error
                                 )
@@ -397,8 +396,8 @@ private fun EmptyRecycleBin(context: Context, paddingValues: PaddingValues) {
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(
-                Icons.Default.RestoreFromTrash,
+            SymbolIcon(
+                MiuixIcons.Symbol.Delete,
                 contentDescription = null,
                 modifier = Modifier.size(56.dp),
                 tint = MiuixTheme.colorScheme.onSurfaceSecondary
